@@ -44,7 +44,7 @@ class SetupClerkTestingTokenOptions:
     frontend_api_url: str | None = None
 
 
-TESTING_TOKEN_PARAM = "__clerk_testing_token"
+TESTING_TOKEN_PARAM = "__clerk_testing_token"  # nosec B105
 CLERK_TEST_VERIFICATION_CODE = "424242"
 CLERK_OTP_INPUT_DELAY_MS = 100
 CLERK_USER_BUTTON_SELECTOR = '[data-clerk-component="UserButton"]'
