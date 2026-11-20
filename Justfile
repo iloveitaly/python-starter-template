@@ -41,7 +41,10 @@ set lists := true
 # used for image name, op vault access, etc
 PROJECT_NAME := "python-starter-template"
 
-# execute a command in the (nearly) exact same environment as CI
+# execute a command in the (nearly) exact same environment as CI.
+# tests/conftest.py (via tests/direnv.py) patches env/test.sh into bare local pytest runs,
+# but it only calls os.environ.update() and cannot unset vars already loaded from
+# env/dev.sh or env/dev.local.sh: running under `CI=true direnv exec .` skips those files entirely.
 EXECUTE_IN_TEST := "CI=true direnv exec ."
 
 default_message := """
