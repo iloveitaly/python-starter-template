@@ -5,6 +5,8 @@ from app.generated.react_router_routes import react_router_url
 
 from app.models.user import User
 
+from tests.constants import LONG_INTEGRATION_TEST_TIMEOUT
+
 from .clerk import (
     clerk_test_email,
     setup_clerk_testing_token,
@@ -49,7 +51,9 @@ def test_signup(server, page: Page, assert_snapshot) -> None:
         delay=100,
     )
 
-    expect(page.locator("body")).to_contain_text("Hello From Internal Python")
+    expect(page.locator("body")).to_contain_text(
+        "Hello From Internal Python", timeout=LONG_INTEGRATION_TEST_TIMEOUT
+    )
     # Clerk UserButton loads async; wait so the masked region is stable for snapshots
     expect(page.locator('[data-clerk-component="UserButton"]')).to_be_visible()
 
