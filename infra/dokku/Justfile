@@ -49,6 +49,26 @@ deploy $DOKKU_HOST=HOST:
 
 	dokku {{DOKKU_APP_OPTION}} {{DOKKU_TRACE_OPTION}} git:from-image {{PYTHON_PRODUCTION_IMAGE_NAME}}:{{GIT_SHA}}
 
+	just _sentry_notify_deploy
+
+# register the deployed commit and record the deploy from the host
+[script]
+_sentry_notify_deploy:
+	# local shells do not load production env files
+	eval "$(just direnv_export_docker "env/production.sentry.sh" --shell)"
+
+	# -p on set-commits attaches the release to each project. finalize must not see SENTRY_PROJECT
+	# or it scopes the release to a single project.
+	PROJECT_FLAGS=(-p "$SENTRY_FRONTEND_PROJECT")
+
+	if [ -n "${SENTRY_BACKEND_PROJECT:-}" ]; then
+		PROJECT_FLAGS+=(-p "$SENTRY_BACKEND_PROJECT")
+	fi
+
+	sentry-cli releases set-commits "${PROJECT_FLAGS[@]}" "{{GIT_SHA}}" --auto --ignore-missing
+	sentry-cli releases finalize "{{GIT_SHA}}"
+	sentry-cli deploys new --release "{{GIT_SHA}}" -e production
+
 # TODO would be better to assign DOKKU_HOST on the recipe-level https://github.com/casey/just/issues/2825
 dokku *args:
 	DOKKU_HOST={{HOST}} dokku {{DOKKU_APP_OPTION}} {{DOKKU_TRACE_OPTION}} {{args}}
