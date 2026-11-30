@@ -45,6 +45,9 @@ class SetupClerkTestingTokenOptions:
 
 
 TESTING_TOKEN_PARAM = "__clerk_testing_token"
+CLERK_TEST_VERIFICATION_CODE = "424242"
+CLERK_OTP_INPUT_DELAY_MS = 100
+CLERK_USER_BUTTON_SELECTOR = '[data-clerk-component="UserButton"]'
 
 PUBLISHABLE_KEY_LIVE_PREFIX = "pk_live_"
 PUBLISHABLE_KEY_TEST_PREFIX = "pk_test_"
@@ -80,18 +83,27 @@ def clerk_test_email() -> str:
     return f"test-{Instant.now().timestamp()}+clerk_test@example.com"
 
 
+def submit_clerk_otp(page: Page) -> None:
+    "fill the Clerk OTP input with the test code and wait for Clerk to submit it"
+
+    otp_input = page.get_by_label("Enter verification code", exact=True)
+    otp_input.press_sequentially(
+        # slowly type the verification code, it's one single input
+        CLERK_TEST_VERIFICATION_CODE,
+        delay=CLERK_OTP_INPUT_DELAY_MS,
+    )
+    # when the verification code is filled, the button will automatically be clicked
+    otp_input.wait_for(state="detached")
+
+
 def clerk_login_and_verify(page: Page, email: str) -> None:
     """
     Login to Clerk and verify the email.
     """
+
     page.get_by_label("Email address").fill(email)
     page.get_by_role("button", name="Continue", exact=True).click()
-    page.get_by_label("Enter verification code", exact=True).press_sequentially(
-        # slowly type the verification code, it's one single input
-        "424242",
-        delay=100,
-    )
-    # when the verification code is filled, the button will automatically be clicked
+    submit_clerk_otp(page)
 
 
 @dataclass

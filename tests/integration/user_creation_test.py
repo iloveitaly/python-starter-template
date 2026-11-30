@@ -5,21 +5,19 @@ from app.generated.react_router_routes import react_router_url
 
 from app.models.user import User
 
-from tests.constants import LONG_INTEGRATION_TEST_TIMEOUT
-
 from .clerk import (
+    CLERK_USER_BUTTON_SELECTOR,
     clerk_test_email,
     setup_clerk_testing_token,
+    submit_clerk_otp,
 )
-from .utils import login_as_dev_user, wait_for_loading
+from .utils import login_as_dev_user, wait_for_authenticated_home, wait_for_loading
 
 
 def test_signin(server, page: Page, assert_snapshot) -> None:
     _user = login_as_dev_user(page)
 
     expect(page.locator("body")).to_contain_text("Hello From Internal Python")
-    # Clerk UserButton loads async; wait so the masked region is stable for snapshots
-    expect(page.locator('[data-clerk-component="UserButton"]')).to_be_visible()
 
     assert_snapshot(page)
 
@@ -43,19 +41,10 @@ def test_signup(server, page: Page, assert_snapshot) -> None:
     page.get_by_label("Password", exact=True).fill(CLERK_DEV_USER_PASSWORD)
     page.get_by_role("button", name="Continue", exact=True).click()
 
-    # wait_for_timeout is milliseconds
+    submit_clerk_otp(page)
+    wait_for_authenticated_home(page)
 
-    page.get_by_label("Enter verification code", exact=True).press_sequentially(
-        # slowly type the verification code, it's one single input
-        "424242",
-        delay=100,
-    )
-
-    expect(page.locator("body")).to_contain_text(
-        "Hello From Internal Python", timeout=LONG_INTEGRATION_TEST_TIMEOUT
-    )
-    # Clerk UserButton loads async; wait so the masked region is stable for snapshots
-    expect(page.locator('[data-clerk-component="UserButton"]')).to_be_visible()
+    expect(page.locator("body")).to_contain_text("Hello From Internal Python")
 
     assert_snapshot(page)
 
@@ -67,7 +56,7 @@ def test_signup(server, page: Page, assert_snapshot) -> None:
     assert User.count() == 1
 
     # logout — Clerk UserButton popover actions are buttons, not menuitems
-    page.locator('[data-clerk-component="UserButton"] button').click()
+    page.locator(f"{CLERK_USER_BUTTON_SELECTOR} button").click()
     page.get_by_role("button", name="Sign out").click()
 
     expect(page.locator("body")).to_contain_text("Sign in")
