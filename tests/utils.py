@@ -63,6 +63,9 @@ def delete_all_clerk_users():
     if not is_testing():
         raise RuntimeError("cannot delete dev users outside of testing")
 
-    for user in clerk.users.list():
+    users = clerk.users.list()
+    assert isinstance(users, list)
+
+    for user in users:
         if user.email_addresses[0].email_address not in CLERK_ALL_USERS_TO_PRESERVE:
             clerk.users.delete(user_id=user.id)

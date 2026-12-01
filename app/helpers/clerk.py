@@ -33,6 +33,7 @@ def clerk_user_exists(email: str) -> bool:
     "whether a Clerk account already exists for this email"
 
     users = clerk.users.list(request={"email_address": [email]})
+    assert isinstance(users, list)
     return bool(users)
 
 
@@ -40,6 +41,7 @@ def get_or_create_clerk_user(email: str, *, password: str | None = None) -> Cler
     """Return the Clerk user for the given email, creating it if necessary."""
 
     users = clerk.users.list(request={"email_address": [email]})
+    assert isinstance(users, list)
 
     if users and len(users) == 1:
         return users[0]
