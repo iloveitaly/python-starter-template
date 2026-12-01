@@ -17,6 +17,7 @@ Coding instructions for all programming languages:
 - If terminal commands are failing because of missing variables or commands which are unrelated to your current task, stop your work and let me know.
 - Don't worry about fixing lint errors or running lint scripts unless I specifically ask you to.
 - When implementing workarounds for tooling limitations (like using `Any` for unresolvable types) or handling non-obvious edge cases, always add a brief inline comment explaining the technical reasoning.
+- Add a `TODO` comment to temporary workarounds that should be removed later
 - Reserve exact-width `#`-box section separators for long files requiring organization, though they should not be necessary in the large majority of cases (separate files is generally better).
 - Complex functions, classes, etc (i.e. more than 10 lines or so) should have a concise docstr or comment describing their purpose.
 
@@ -915,6 +916,8 @@ Instructions when writing terraform:
 - Always assume you are using or can use the latest version of a terraform module. Never workaround a missing feature that has been added to a terraform module.
 - Consult the terraform MCP when using an external module. Module surfaces change often.
 - When creating a cloudflare worker, always set the `compatibility_date` to the current date.
+- When enabling Cloudflare Workers traces, do not set `head_sampling_rate` to `1`. That value samples every request. The shared logs block uses `1` on purpose; do not copy it onto traces. Use `0.1` (10%) unless I explicitly ask for a different rate.
+- Do not add a unit test file or a Just recipe for a small Worker change. Change the Worker module and the Terraform that publishes it.
 - Uppercase all `TF_VAR_*`
 - Put `locals` at the top of the file
 - Reference Terraform-managed resources directly; add a data source only when a verified provider limitation requires it or the resource is managed elsewhere.
