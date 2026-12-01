@@ -38,20 +38,19 @@ DB_TERMINATE_AND_RESET_SCHEMA := "SELECT pg_terminate_backend(pid) FROM pg_stat_
 # - Not all devs have psql* installed, and brew does not install binary aliases by default
 # - Using the image versions ensures the exact same version of the binaries are used everywhere
 #
-# The temporary container shares the Compose network: macOS uses OrbStack domains, while
-# Linux (local and CI) uses docker-hosts /etc/hosts aliases resolved via the host resolver.
-# A localhost address would refer to the temporary container itself.
+# runs inside the active postgres container over its local Unix socket (local all all trust in pg_hba.conf),
+# avoiding throwaway container startup and in-container DNS lookups for hostnames in DATABASE_URL
 #
 # -T flag: Disables pseudo-TTY allocation
 #   * Interactive commands (psql) need TTY (-t)
 #   * Non-interactive commands (pg_dump) don't need TTY and can fail with TTY (-T)
 #   * pg_dump with output redirection (> file) works best without TTY
-DOCKER_POSTGRES := "docker compose run --rm -T postgres"
+DOCKER_POSTGRES := "docker compose exec -T postgres"
 
 # drop all DB connections and then drop all tables and completely reset the schema
 db_reset_schema: _dev_only
-	{{DOCKER_POSTGRES}} psql $DATABASE_URL -c "{{DB_TERMINATE_AND_RESET_SCHEMA}}"
-	{{DOCKER_POSTGRES}} psql $TEST_DATABASE_URL -c "{{DB_TERMINATE_AND_RESET_SCHEMA}}"
+	{{DOCKER_POSTGRES}} psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "{{DB_TERMINATE_AND_RESET_SCHEMA}}"
+	{{DOCKER_POSTGRES}} psql -U "$POSTGRES_USER" -d "$TEST_DATABASE_NAME" -c "{{DB_TERMINATE_AND_RESET_SCHEMA}}"
 
 # destroys all data in the dev and test databases, leaves the containers running
 db_reset: _dev_only db_reset_schema db_migrate
@@ -102,7 +101,7 @@ db_migrate: _not_production
 	# dev database is created automatically, but test database is not. We want to fail loudly when creation of the test DB fails.
 	# PostgreSQL does not support IF NOT EXISTS on CREATE DATABASE which is why we run the WHERE NOT EXISTS query first.
 	echo "SELECT 'CREATE DATABASE ${TEST_DATABASE_NAME}' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = '${TEST_DATABASE_NAME}')\gexec" | \
-		{{DOCKER_POSTGRES}} psql "$DATABASE_URL"
+		{{DOCKER_POSTGRES}} psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"
 
 	@just _banner_echo "Migrating Database"
 	uv run alembic upgrade head
@@ -214,7 +213,7 @@ db_dump_dev: _dev_only
 	mkdir -p $TMP_DIRECTORY/database-backups
 	@echo "{{GREEN}}Dumping dev database...{{NORMAL}}"
 
-	{{DOCKER_POSTGRES}} pg_dump "$DATABASE_URL" --format c > "$TMP_DIRECTORY/database-backups/$(date '+%Y-%m-%d_%s')_dev.dump"
+	{{DOCKER_POSTGRES}} pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format c > "$TMP_DIRECTORY/database-backups/$(date '+%Y-%m-%d_%s')_dev.dump"
 
 	@echo "Created file: {{BLUE}}$TMP_DIRECTORY/database-backups/$(date '+%Y-%m-%d_%s')_dev.dump{{NORMAL}}"
 	@echo "{{GREEN}}Example pg_restore command:{{NORMAL}}\n{{ BLUE }}pg_restore --no-owner --no-privileges --if-exists --clean -d \$DATABASE_URL \$TMP_DIRECTORY/database-backups/$(date '+%Y-%m-%d_%s')_dev.dump{{ NORMAL }}"

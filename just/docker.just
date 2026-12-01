@@ -21,7 +21,7 @@ docker_up fast latest: _not_production
 	fi
 
 	# using host names enables us to (a) avoid exposing ports to the host machine and (b) have dns names for each service
-	# this is done for us on macOS via OrbStack. Without this, the `DOCKER_POSTGRES` binary approach would not work.
+	# this is done for us on macOS via OrbStack.
 	#
 	# on CI and native Linux we map service names into /etc/hosts via docker-hosts
 	# this works well on Linux, but not on WSL — default WSL config does not assign each container a unique address.
