@@ -12,7 +12,7 @@ prepare-commit-msg:
   commands:
     aiautocommit:
       interactive: true
-      run: aiautocommit commit --output-file "{1}"
+      run: aiautocommit commit --output-file "{1}" --commit-source "{2}"
       env:
         # without this, lefthook will run in an infinite loop
         # LEFTHOOK: "0"

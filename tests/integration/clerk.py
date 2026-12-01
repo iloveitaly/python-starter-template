@@ -315,6 +315,11 @@ def setup_clerk_testing_token(page: Page, frontend_api_url: str | None = None):
 
         logger.debug("rewriting URL old=%s new=%s", url, new_url)
 
+        # navigations such as invitation tickets redirect to HTML pages, so the browser must follow them itself
+        if request.is_navigation_request():
+            route.continue_(url=new_url)
+            return
+
         for attempt in range(MAX_ROUTE_RETRIES + 1):
             try:
                 response = route.fetch(url=new_url)
