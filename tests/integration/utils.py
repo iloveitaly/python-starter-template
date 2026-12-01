@@ -7,10 +7,13 @@ from app.generated.react_router_routes import react_router_url
 
 from app.models.user import User
 
-from tests.constants import LONG_INTEGRATION_TEST_TIMEOUT
 from tests.log import log
 
-from .clerk import setup_clerk_testing_token
+from .clerk import (
+    CLERK_USER_BUTTON_SELECTOR,
+    setup_clerk_testing_token,
+    submit_clerk_otp,
+)
 
 # TODO scroll to bottom?
 # page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -117,6 +120,17 @@ def wait_for_loading(page: Page, timeout: int = 30_000, extreme: bool = False):
     page.wait_for_timeout(100)
 
 
+def wait_for_authenticated_home(page: Page) -> None:
+    "wait until Clerk finishes its session redirect, /home mounts, and the UserButton is visible"
+
+    # routes/index.tsx only navigates to /home once Clerk finishes the session handshake
+    page.wait_for_url(react_router_url("/home"))
+    wait_for_loading(page)
+
+    # Clerk UserButton loads async; wait so the masked region is stable for snapshots
+    page.locator(CLERK_USER_BUTTON_SELECTOR).wait_for(state="visible")
+
+
 def login_as_dev_user(page: Page) -> User:
     username, password, _user = get_clerk_dev_user()
 
@@ -145,35 +159,21 @@ def login_as_dev_user(page: Page) -> User:
 
     # depending on clerk configuration, we may need to enter OTP
     # "Enter verification code" is the aria-label and not visible on page
+    otp_visible = False
     try:
         if used_password:
             otp_input.wait_for(state="visible", timeout=2_500)
         else:
             otp_input.wait_for(state="visible")
-        otp_input.press_sequentially(
-            # slowly type the verification code, it's one single input
-            "424242",
-            delay=100,
-        )
-
-        # there is not button that triggers submission, it auto-submits on complete input
-        # we need to ensure the loading states are reset before moving on, otherwise we won't be on the next page when
-        # so we wait for the OTP field to dissapear
-        otp_input.wait_for(state="detached", timeout=LONG_INTEGRATION_TEST_TIMEOUT)
+        otp_visible = True
     except PlaywrightTimeoutError, PlaywrightError:
         # OTP step is optional depending on clerk configuration
         log.debug("clerk OTP step skipped or timed out")
 
-    wait_for_loading(page)
+    if otp_visible:
+        submit_clerk_otp(page)
 
-    # The wait command above is brittle and does not guarantee that the clerk login process has finished.
-    # However, we know that if we've navigated away from the root URL that we properly logged into the application.
-    # In order to provide a more robust loading completion indicator, we assert that the
-    # current pages route is not the route that we started on. This will ensure that we've completed the login step and
-    # have moved into the application.
-    page.wait_for_url(
-        lambda url: url != react_router_url("/"), timeout=LONG_INTEGRATION_TEST_TIMEOUT
-    )
+    wait_for_authenticated_home(page)
 
     # only a single doctor should be created!
     assert User.count() == 1
