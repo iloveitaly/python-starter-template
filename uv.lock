@@ -2250,6 +2250,18 @@ wheels = [
 ]
 
 [[package]]
+name = "mirakuru"
+version = "3.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "psutil", marker = "sys_platform != 'cygwin'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/82/72/a5822a4f478c3516d7f495b6bd789433e7fadc2c3c010c7de11be98e6b7b/mirakuru-3.1.0.tar.gz", hash = "sha256:e6d6a9a4072aa6256615a15bf75270e49d8739d8d7903f50153fe6e516d0dd55", size = 30204, upload-time = "2026-11-03T15:23:57.883Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8e/6f/2d82a2b48ac5f580ffa5c656b35095fd96566b2afb7c013042ed5822d936/mirakuru-3.1.0-py3-none-any.whl", hash = "sha256:fc4feb871d08dcf7dd392baa6ab99de9e44393c2cb8c51d317ea1a9c9639e7f7", size = 28978, upload-time = "2026-11-03T15:23:56.7Z" },
+]
+
+[[package]]
 name = "more-itertools"
 version = "11.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -3559,6 +3571,7 @@ dev = [
     { name = "httpx2-pytest" },
     { name = "ipython" },
     { name = "j2lint" },
+    { name = "mirakuru" },
     { name = "playwright" },
     { name = "polyfactory" },
     { name = "psutil" },
@@ -3677,6 +3690,7 @@ dev = [
     { name = "httpx2-pytest", specifier = ">=1.0.1" },
     { name = "ipython", specifier = ">=9.16.1" },
     { name = "j2lint", specifier = ">=1.3.0" },
+    { name = "mirakuru", specifier = ">=3.1.0" },
     { name = "playwright", specifier = "==1.65.1" },
     { name = "polyfactory", git = "https://github.com/iloveitaly/polyfactory.git?rev=custom" },
     { name = "psutil", specifier = ">=7.2.2" },
