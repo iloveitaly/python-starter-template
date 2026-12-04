@@ -32,3 +32,9 @@ ai_setup:
       --url "https://mcp.sentry.dev/mcp" \
       --scope project \
       --clients {{ AI_CLIENTS }}
+
+    mcp-add \
+      --name chrome-devtools \
+      --command "chrome-devtools-mcp --isolated" \
+      --scope project \
+      --clients {{ AI_CLIENTS }}
