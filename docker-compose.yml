@@ -82,27 +82,26 @@ services:
       retries: 5
 
   # Playwright Chromium shared by macOS, Linux, and CI.
-  # The image relays loopback 80/443 to host localias and disables QUIC.
+  # Localias inside the container provides HTTPS and trusts its generated CA.
+  # Chisel accepts host-initiated reverse tunnels onto container 127.0.0.1 so host firewalls don't block traffic.
   # Keep this aligned with playwright in pyproject.toml so client and server versions match.
   chrome:
     # pin distro suffix (-noble) so visual snapshots stay on one Ubuntu font stack
-    image: ghcr.io/iloveitaly/playwright-loophole:v1.65.1-noble
-    # native Linux, including CI, does not define host.docker.internal; Docker Desktop and OrbStack already do
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    image: ghcr.io/iloveitaly/playwright-loophole:v1.65.2-noble
     # chromium crashes under the default 64mb /dev/shm
     ipc: host
     shm_size: 1gb
     environment:
       TZ: ${TZ:?TZ is unset, env/all.sh exports it}
-      # root.crt is mode 0600, so the host passes the PEM instead of a bind mount
-      # docker_up and py_test export LOCALIAS_CA_B64; other commands do not start chrome
-      LOOPHOLE_CA_CERT_B64: ${LOCALIAS_CA_B64:-}
+      # pytest opens a chisel reverse tunnel from host 127.0.0.1 to container 127.0.0.1 on this port
+      LOOPHOLE_MAP: |
+        "127.0.0.1:${PYTHON_TEST_SERVER_PORT:?}": ${PYTHON_TEST_SERVER_HOST:?}
     ports:
       - ${CI:+3000}:3000
+      - ${CI:+3001}:3001
     healthcheck:
-      # TCP open is enough; the server speaks websockets on this port
-      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3000'"]
+      # TCP open is enough; :3000 is Playwright websocket and :3001 is chisel reverse-tunnel server
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3000 && exec 4<>/dev/tcp/127.0.0.1/3001'"]
       interval: 2s
       timeout: 5s
       retries: 30

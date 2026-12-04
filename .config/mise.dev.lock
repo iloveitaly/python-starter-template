@@ -96,6 +96,52 @@ checksum_source = "mise-versions"
 url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753401129"
 
+[[tools.chisel]]
+version = "1.12.0"
+backend = "aqua:jpillora/chisel"
+specifiers = ["latest"]
+
+[tools.chisel."platforms.linux-arm64"]
+checksum = "sha256:2ec6152cd2c74fe0146d4d79e4e7aa174521368c56e433d55e023a92ea404ec3"
+checksum_source = "mise-versions"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_linux_arm64.gz"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252716"
+
+[tools.chisel."platforms.linux-arm64-musl"]
+checksum = "sha256:2ec6152cd2c74fe0146d4d79e4e7aa174521368c56e433d55e023a92ea404ec3"
+checksum_source = "mise-versions"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_linux_arm64.gz"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252716"
+
+[tools.chisel."platforms.linux-x64"]
+checksum = "sha256:f3f180f1d93aa72cce4e6386f98cc06569a0146fbd65eb4423cf83e6434bcfe6"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_linux_amd64.gz"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252734"
+
+[tools.chisel."platforms.linux-x64-musl"]
+checksum = "sha256:f3f180f1d93aa72cce4e6386f98cc06569a0146fbd65eb4423cf83e6434bcfe6"
+checksum_source = "mise-versions"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_linux_amd64.gz"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252734"
+
+[tools.chisel."platforms.macos-arm64"]
+checksum = "sha256:707a4b932eea214765146504a0df246cefc415b4297af65a80dd67cf69ba85a9"
+checksum_source = "mise-versions"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_darwin_arm64.gz"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252681"
+
+[tools.chisel."platforms.macos-x64"]
+checksum = "sha256:4aeae36c867f11c8e8c3f2b913a0e063ea3c6d29e1c14a52ed2e6eef8cfc4395"
+checksum_source = "mise-versions"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_darwin_amd64.gz"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252683"
+
+[tools.chisel."platforms.windows-x64"]
+checksum = "sha256:600a8ad6f03bc7f6d285fd01ab6a3f8a657204adaafa5666ade9451d18df1ebc"
+checksum_source = "mise-versions"
+url = "https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/jpillora/chisel/releases/assets/535252687"
+
 [[tools.direnv]]
 version = "2.38.2"
 backend = "aqua:direnv/direnv"

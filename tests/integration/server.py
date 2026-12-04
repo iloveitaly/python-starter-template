@@ -69,7 +69,7 @@ def wait_for_termination(pid, timeout=10) -> bool:
 
 
 def wait_for_port(port: int, timeout: int = 30) -> bool:
-    "used by the server fixture to wait until the server is ready to accept connections on the specified test port, which is used by localias"
+    "wait until the test server accepts connections on the localias upstream port"
 
     start_time = time.time()
     while time.time() - start_time < timeout:
@@ -133,7 +133,8 @@ def server():
 
 def report_localias_status():
     """
-    For integration tests, we require localias to be running in the background since we use https.
+    Locally launched browsers require host localias for HTTPS. Docker chrome
+    runs localias inside the container and does not call this check.
 
     TODO https://github.com/peterldowns/localias/issues/64
     """

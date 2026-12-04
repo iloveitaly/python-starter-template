@@ -33,9 +33,6 @@ env:
   # https://github.com/Textualize/rich/issues/2769
   COLUMNS: 120
 
-  # localias is started by a GHA, so we need to point it to our customized config file
-  LOCALIAS_CONFIGFILE: tmp/localias.yml
-
   # dev tools must be installed in CI as well
   MISE_ENV: dev
 
@@ -62,7 +59,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-trivy-
       - run: just dev_lint
-      - uses: iloveitaly/github-action-localias@master
       - run: just docker_up --fast
       - run: just py_setup
       - run: just py_lint

@@ -617,8 +617,13 @@ pytd tests/integration/user_creation_test.py -k signup --headed
 Note that `--headed` *does* change a lot of underlying Chrome parameters which can impact how the browser interacts
 with the web page. Headless runs (including CI) attach to the `chrome` service in `docker-compose.yml`
 (`ghcr.io/iloveitaly/playwright-loophole`) so macOS, Linux, and CI render with one Chromium build and one set of
-fonts. That image forwards container loopback ports 80 and 443 to host `localias` and imports the localias root CA from `LOOPHOLE_CA_CERT_B64`. `--headed` and `PWDEBUG` still
-launch Chromium on the host, because the container has no display.
+fonts. `LOOPHOLE_MAP` maps the test domain to container `127.0.0.1:${PYTHON_TEST_SERVER_PORT}`.
+The image runs localias inside the container (generating and trusting its own CA) alongside a `chisel` reverse-tunnel server on port `3001`.
+`pytest` opens an outbound `chisel` reverse tunnel from host `127.0.0.1:${PYTHON_TEST_SERVER_PORT}` into the container, so headless tests need
+neither host localias, host CA export, `0.0.0.0` binding, nor inbound firewall rules.
+After updating the image or map, run `just docker_up --latest` (or `just docker_up` after map edits) so containers and `/etc/hosts` stay in sync.
+`--headed` and `PWDEBUG` still launch Chromium on the host and require host localias (`just localias`),
+because the container has no display.
 
 If a test fails, a screenshot *and* trace is generated that you can use to replay the session and quickly visually inspect what went wrong.
 

@@ -61,6 +61,8 @@ export GEOIP_BASE_URL=http://${GEOIP_HOST}:8080/
 # integration tests attach to compose chromium so macos, linux, and CI paint the same pixels
 # pytest --headed, or PWDEBUG=1, launches a headful browser on the host for interactive debugging
 export PLAYWRIGHT_CHROME_WS_ENDPOINT=ws://${CHROME_HOST}:3000/
+# reverse tunnel endpoint inside playwright-loophole so the container reaches host 127.0.0.1 without firewall rules
+export PLAYWRIGHT_CHROME_TUNNEL_ENDPOINT=http://${CHROME_HOST}:3001
 
 #######################
 # Secrets
