@@ -95,6 +95,17 @@ Pay careful attention to these instructions when running tests, generating datab
 - Do not attempt to create or run database migrations. Pause your work and let me know you need a migration run.
   - If you receive errors about missing migrations, missing tables, database connectivity, etc, stop your work and let me know.
 
+### Project Memory & Continuous Learning
+
+- At session start, read `MEMORIES.md` (committed product/domain knowledge and system facts) and, if it exists, `USER.md` (gitignored developer preferences and local environment quirks).
+- Before relying on a `[verified: YYYY-MM-DD ...]` quirk in `USER.md` or `MEMORIES.md` that is >60 days old, run its read-only `check:` probe (if present) or confirm with me; flag contradicted entries at task end.
+- Never modify `MEMORIES.md`, `USER.md`, `instructions.md`, or skills unprompted.
+- At the end of a completed task — never mid-debugging, and staying completely silent when nothing qualifies — load `py-app-reflect` and propose concise learnings **only** if at least one high-signal trigger occurred:
+  1. I corrected your code, workflow, style, or assumptions (especially frustration or standing rules like "always", "never", "stop doing X").
+  2. I explained product purpose, business rules, or domain behavior that isn't obvious from reading the code.
+  3. A non-obvious multi-step debugging loop uncovered a durable root cause that cannot live as a single callsite comment.
+  4. An existing rule, memory, doc, or skill proved wrong, stale, or incomplete, or we built a repeatable multi-step workflow that lacks a skill.
+
 ## Alembic Migrations
 
 globs: migrations/versions/*.py
