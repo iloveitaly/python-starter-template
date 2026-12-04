@@ -45,7 +45,9 @@ PROJECT_NAME := "python-starter-template"
 # tests/conftest.py (via tests/direnv.py) patches env/test.sh into bare local pytest runs,
 # but it only calls os.environ.update() and cannot unset vars already loaded from
 # env/dev.sh or env/dev.local.sh: running under `CI=true direnv exec .` skips those files entirely.
-EXECUTE_IN_TEST := "CI=true direnv exec ."
+# `env MISE_ENV=dev` must come AFTER `direnv exec .` — putting `MISE_ENV=dev` before it gets wiped
+# when direnv rolls back `DIRENV_DIFF` from an active dev shell (`env/dev.local.sh`).
+EXECUTE_IN_TEST := "CI=true direnv exec . env MISE_ENV=dev"
 
 default_message := """
 Importand commands:
@@ -83,7 +85,7 @@ nuke: clean
 		localias -c {{GLOBAL_LOCALIAS_CONFIG_PATH}} stop || true
 		docker compose down --volumes --remove-orphans || true
 
-		@local_files=$(fd --no-ignore-vcs --type f --exclude '*-example*' local env .config | sort || true) && \
+		@local_files=$({ fd --no-ignore-vcs --type f --exclude '*-example*' local env .config || true; [ -f USER.md ] && echo USER.md || true; } | sort) && \
 		[ -z "$local_files" ] || printf '\n{{YELLOW}}Note: the following local config files were preserved (not deleted):{{NORMAL}}\n%s\n' "$local_files"
 
 TEMPLATE_UPDATE_NOTICE := '''

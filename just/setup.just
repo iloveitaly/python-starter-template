@@ -54,6 +54,11 @@ setup skip_services: && _dev_only requirements py_setup (_setup_services (if boo
 		echo "Edit '{{CYAN}}.config/mise.local.toml{{NORMAL}}' to your liking."; \
 	fi
 
+	@if [ ! -f USER.md ]; then \
+		cp USER.example.md USER.md; \
+		echo "Edit '{{CYAN}}USER.md{{NORMAL}}' to your liking."; \
+	fi
+
 	@echo 'If you are using localias, run `{{CYAN}}just localias{{NORMAL}}` to start the daemon'
 
 # docker_up and db_seed need a running daemon, so --skip-services omits them

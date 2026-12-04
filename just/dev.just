@@ -400,10 +400,12 @@ bootstrap_worktree:
 		# - env/*.local.*
 		# - .ipython_history
 		# - .config/mise.local.toml
+		# - USER.md
 
 		cp "$original_dir_path/env/"*.local.* env/ || true
 		cp "$original_dir_path/.ipython_history" .
 		cp "$original_dir_path/.config/mise*local.toml" .config/ || true
+		cp "$original_dir_path/USER.md" . || true
 
 		# may need some `.local.` customizations in order to generate
 		direnv allow .
