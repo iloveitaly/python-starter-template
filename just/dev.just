@@ -403,7 +403,7 @@ bootstrap_worktree:
 		# - USER.md
 
 		cp "$original_dir_path/env/"*.local.* env/ || true
-		cp "$original_dir_path/.ipython_history" .
+		cp "$original_dir_path/.ipython_history" . || true
 		cp "$original_dir_path/.config/mise*local.toml" .config/ || true
 		cp "$original_dir_path/USER.md" . || true
 
