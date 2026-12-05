@@ -617,8 +617,13 @@ pytd tests/integration/user_creation_test.py -k signup --headed
 Note that `--headed` *does* change a lot of underlying Chrome parameters which can impact how the browser interacts
 with the web page. Headless runs (including CI) attach to the `chrome` service in `docker-compose.yml`
 (`ghcr.io/iloveitaly/playwright-loophole`) so macOS, Linux, and CI render with one Chromium build and one set of
-fonts. That image forwards container loopback ports 80 and 443 to host `localias` and imports the localias root CA from `LOOPHOLE_CA_CERT_B64`. `--headed` and `PWDEBUG` still
-launch Chromium on the host, because the container has no display.
+fonts. `LOOPHOLE_MAP` maps the test domain to container `127.0.0.1:${PYTHON_TEST_SERVER_PORT}`.
+The image runs localias inside the container (generating and trusting its own CA) alongside a `chisel` reverse-tunnel server on port `3001`.
+`pytest` opens an outbound `chisel` reverse tunnel from host `127.0.0.1:${PYTHON_TEST_SERVER_PORT}` into the container, so headless tests need
+neither host localias, host CA export, `0.0.0.0` binding, nor inbound firewall rules.
+After updating the image or map, run `just docker_up --latest` (or `just docker_up` after map edits) so containers and `/etc/hosts` stay in sync.
+`--headed` and `PWDEBUG` still launch Chromium on the host and require host localias (`just localias`),
+because the container has no display.
 
 If a test fails, a screenshot *and* trace is generated that you can use to replay the session and quickly visually inspect what went wrong.
 
@@ -922,23 +927,11 @@ This is not enabled on this application. I don't dev working differently than pr
 
 ### Notifying Sentry of a Deploy
 
-A release is recorded at build time. The Vite plugin uploads sourcemaps under `BUILD_COMMIT`, and both SDKs tag events with that same value. A deploy is a later signal that this release is live in an environment. Put that signal in the deploy hook. A container restart is not a deploy.
+A release is recorded at build time. The Vite plugin uploads sourcemaps under `BUILD_COMMIT`, and both SDKs tag events with that same value. A deploy is a later signal that this release is live in an environment. A container restart is not a deploy.
 
-`sentry-cli` reads `SENTRY_ORG` and `SENTRY_AUTH_TOKEN` from the environment. The release argument has to be `BUILD_COMMIT`. The environment argument has to be `PYTHON_ENV`, which is what the SDK sends as `environment`.
+`SENTRY_AUTH_TOKEN` and `SENTRY_ORG` live in `env/production.sentry.sh`. The Vite build sources that file, and `infra/dokku` `deploy` sources it again to record the release from the host. The token is not in `env/production.backend.sh`, so it is not pushed onto the runtime container. `sentry-cli` is a dev tool (`.config/mise.dev.toml`).
 
-#### Dokku
-
-One place to run it is a [Dokku](https://dokku.com/) `scripts.dokku.postdeploy` hook, which runs once per deploy after the new containers are up. `infra/dokku/app.json`:
-
-```json
-{
-  "scripts": {
-    "dokku": {
-      "postdeploy": "sentry-cli deploys new --release \"$BUILD_COMMIT\" --env \"$PYTHON_ENV\""
-    }
-  }
-}
-```
+`SENTRY_PROJECT` is set only in `env/production.frontend.sh`. `sentry-cli releases finalize` reads `SENTRY_PROJECT` and would otherwise scope the release to the frontend project. The release argument is `BUILD_COMMIT`. The environment argument is `production`, which is what the SDK sends as `environment`.
 
 ### 1Password SSH Integration
 

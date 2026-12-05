@@ -149,7 +149,6 @@ PYTEST_COV_PARAMS := "--cov --cov-report=html:${TEST_RESULTS_DIRECTORY}/htmlcov"
 
 # run tests with the exact same environment that will be used on CI
 [script]
-[env("LOCALIAS_CA_B64", `just localias_cert_base64`)]
 py_test:
 	# Define a more detailed colored PS4 without current directory so -x output is easier to read
 	setopt prompt_subst

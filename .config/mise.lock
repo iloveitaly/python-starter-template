@@ -114,52 +114,6 @@ checksum = "sha256:c1876a9795d3a94ee49a1499a69cd91e26ca3e2829593f93fa6e4db90d054
 url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.14.10+20261026-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
-[[tools.sentry-cli]]
-version = "3.8.2"
-backend = "aqua:getsentry/sentry-cli"
-specifiers = ["latest"]
-
-[tools.sentry-cli."platforms.linux-arm64"]
-checksum = "sha256:b6e49fca868a36d20da2ada1832a0ce2f9ac7012c128207518b09d6b6c991f4d"
-checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Linux-aarch64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583204"
-
-[tools.sentry-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:b6e49fca868a36d20da2ada1832a0ce2f9ac7012c128207518b09d6b6c991f4d"
-checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Linux-aarch64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583204"
-
-[tools.sentry-cli."platforms.linux-x64"]
-checksum = "sha256:c958865f9d4000183509ea21b1f04925d5390de6d8d87386b9e69f2b305070c3"
-checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Linux-x86_64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583206"
-
-[tools.sentry-cli."platforms.linux-x64-musl"]
-checksum = "sha256:c958865f9d4000183509ea21b1f04925d5390de6d8d87386b9e69f2b305070c3"
-checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Linux-x86_64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583206"
-
-[tools.sentry-cli."platforms.macos-arm64"]
-checksum = "sha256:c80d92b6d34eb64fe7402f56cc7968fbb15aab1c763254ad428b55cc98ec7dcf"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Darwin-arm64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583200"
-
-[tools.sentry-cli."platforms.macos-x64"]
-checksum = "sha256:084591ee1f0a43ba8696ccde30d4a79cd9a70d0fa294c5a10143a340f8f332ff"
-checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Darwin-x86_64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583207"
-
-[tools.sentry-cli."platforms.windows-x64"]
-checksum = "sha256:50009f23c49d6e9ff7624204c7035855303b49c5e326708ee783c1fdf783ac83"
-checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.2/sentry-cli-Windows-x86_64.exe"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/665583199"
-
 [[tools.uv]]
 version = "0.13.9"
 backend = "aqua:astral-sh/uv"

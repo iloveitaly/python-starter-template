@@ -1,8 +1,10 @@
 # server is imported to expose that fixture to the tests, but keep it all organized in the server file
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
+from mirakuru import OutputExecutor
 from playwright.sync_api import Page
 
 from app import log
@@ -11,7 +13,9 @@ from app.environments import is_local_testing
 from tests.conftest import should_use_docker_chrome
 from tests.constants import (
     LONG_INTEGRATION_TEST_TIMEOUT,
+    PLAYWRIGHT_CHROME_TUNNEL_ENDPOINT,
     PLAYWRIGHT_CHROME_WS_ENDPOINT,
+    PYTHON_TEST_SERVER_PORT,
 )
 from tests.integration.utils import apply_playwright_timeouts
 
@@ -23,6 +27,8 @@ from .server import (  # noqa: F401
     server,
     terminate_server,
 )
+
+CHISEL_CONNECT_TIMEOUT_SECONDS = 10
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
@@ -73,7 +79,41 @@ def pytest_configure(config):
     # start JS build right away, since it takes some time. Separately, the test server will wait until the build
     # is finished to start running tests against the server.
     start_js_build()
-    report_localias_status()
+    # docker chrome manages HTTPS inside its own container; host proxy is only needed for local browsers
+    if not should_use_docker_chrome(config):
+        report_localias_status()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def chrome_reverse_tunnel(pytestconfig: pytest.Config):
+    "keep a chisel reverse tunnel open for the session so docker chrome reaches host 127.0.0.1"
+
+    if not should_use_docker_chrome(pytestconfig):
+        yield
+        return
+
+    assert PLAYWRIGHT_CHROME_TUNNEL_ENDPOINT, (
+        "PLAYWRIGHT_CHROME_TUNNEL_ENDPOINT must be set when using docker chrome"
+    )
+    command = [
+        "chisel",
+        "client",
+        "--max-retry-count",
+        "5",
+        "--keepalive",
+        "25s",
+        PLAYWRIGHT_CHROME_TUNNEL_ENDPOINT,
+        f"R:127.0.0.1:{PYTHON_TEST_SERVER_PORT}:127.0.0.1:{PYTHON_TEST_SERVER_PORT}",
+    ]
+    # chisel logs connection status to stderr; stdout=None avoids mirakuru polling an unused stream
+    with OutputExecutor(
+        command,
+        banner="Connected",
+        stdout=None,
+        stderr=subprocess.PIPE,
+        timeout=CHISEL_CONNECT_TIMEOUT_SECONDS,
+    ):
+        yield
 
 
 def pytest_keyboard_interrupt(excinfo):

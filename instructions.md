@@ -95,6 +95,17 @@ Pay careful attention to these instructions when running tests, generating datab
 - Do not attempt to create or run database migrations. Pause your work and let me know you need a migration run.
   - If you receive errors about missing migrations, missing tables, database connectivity, etc, stop your work and let me know.
 
+### Project Memory & Continuous Learning
+
+- At session start, read `MEMORIES.md` (committed product/domain knowledge and system facts) and, if it exists, `USER.md` (gitignored developer preferences and local environment quirks).
+- Before relying on a `[verified: YYYY-MM-DD ...]` quirk in `USER.md` or `MEMORIES.md` that is >60 days old, run its read-only `check:` probe (if present) or confirm with me; flag contradicted entries at task end.
+- Never modify `MEMORIES.md`, `USER.md`, `instructions.md`, or skills unprompted.
+- At the end of a completed task — never mid-debugging, and staying completely silent when nothing qualifies — load `py-app-reflect` and propose concise learnings **only** if at least one high-signal trigger occurred:
+  1. I corrected your code, workflow, style, or assumptions (especially frustration or standing rules like "always", "never", "stop doing X").
+  2. I explained product purpose, business rules, or domain behavior that isn't obvious from reading the code.
+  3. A non-obvious multi-step debugging loop uncovered a durable root cause that cannot live as a single callsite comment.
+  4. An existing rule, memory, doc, or skill proved wrong, stale, or incomplete, or we built a repeatable multi-step workflow that lacks a skill.
+
 ## Alembic Migrations
 
 globs: migrations/versions/*.py
@@ -1034,7 +1045,7 @@ Here's how environment variables are managed in this application:
 - `env/not_production.sh` This contains the bulk of your system configuration. Shared across test, CI, dev, etc but not production.
 - `env/dev.local.sh` configuration overrides for non-test environments. `PYTHONBREAKPOINT`, `LOG_LEVEL`, etc. Most of your environment changes end up happening here.
 - `env/test.sh` test-only environment variables (`PYTHON_ENV=test`). This file should generally be short.
-- `env/production.{backend,frontend}.sh` for most medium-sized projects you'll have separate frontend and backend systems (even if your frontend is SPA, which I'm a fan of). These two files enable you to document the variables required to build (in the case of a SPA frontend) or run (in the case of a python backend) your system in production.
+- `env/production.{backend,frontend,sentry}.sh` for most medium-sized projects you'll have separate frontend and backend systems (even if your frontend is SPA, which I'm a fan of). These files document the variables required to build the SPA, run the python backend, and authenticate Sentry at build and deploy time. `production.sentry.sh` is not pushed to runtime containers.
 - `env/*local.*` files have a `-example` variant which is committed to version control. These document helpful environment variables for local development. Make sure these two are in sync.
 - Within `op_inject_source` for each unique 1Password UUID, add a comment with the name of the item and a link to the 1Password item. i.e. `# item "My Item"`.
 

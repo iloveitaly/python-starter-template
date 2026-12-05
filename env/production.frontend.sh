@@ -19,12 +19,8 @@ export VITE_SENTRY_DSN="op://${OP_VAULT_UID}/4dsjcmjzybuipafki2wl2eovsy/frontend
 export VITE_CLERK_PUBLIC_KEY="op://${OP_VAULT_UID}/epctgojloj7legp7h62zktshha/sandbox-clerk-public-key"
 export VITE_POSTHOG_KEY="op://${OP_VAULT_UID}/25dj3ith4d37cy5ghssr3mo5rq/public-key"
 export VITE_POSTHOG_HOST="op://${OP_VAULT_UID}/25dj3ith4d37cy5ghssr3mo5rq/posthog-host"
-
-# required for vite sentry build. These will be bundled into the container, but this container is never pushed publicly.
-
-# created a new organization token at: /settings/auth-tokens/
-export SENTRY_AUTH_TOKEN="op://${OP_VAULT_UID}/4dsjcmjzybuipafki2wl2eovsy/authorization-token"
-# slug is located at: /settings/organization/
-export SENTRY_ORG="op://${OP_VAULT_UID}/4dsjcmjzybuipafki2wl2eovsy/organization-slug"
-export SENTRY_PROJECT="op://${OP_VAULT_UID}/4dsjcmjzybuipafki2wl2eovsy/frontend-project"
 EOF
+
+source_env "production.sentry.sh"
+# kept out of production.sentry.sh so `sentry-cli releases finalize` doesn't scope releases to frontend only
+export SENTRY_PROJECT="$SENTRY_FRONTEND_PROJECT"

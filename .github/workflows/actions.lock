@@ -10,7 +10,6 @@ workflows:
         - 'actions/upload-artifact@v7'
         - 'docker/login-action@v4'
         - 'iloveitaly/github-action-direnv-load-and-mask@master'
-        - 'iloveitaly/github-action-localias@master'
         - 'jdx/mise-action@v5'
         - 'mxschmitt/action-tmate@v3'
     '.github/workflows/cleanup_artifacts.yml': []
@@ -19,7 +18,7 @@ workflows:
 dependencies:
     '1password/load-secrets-action@v5':
         ref: 'v5'
-        commit: 'sha1-70062d7a876d3eb6334754fa26efd2fbd90c32f2'
+        commit: 'sha1-55bb48c218ea7595f76ba4566718d9d09d9ab9c8'
         owner_id: 38230737
         repo_id: 368976838
     'actions/cache@v6':
@@ -54,11 +53,6 @@ dependencies:
         repo_id: 898105547
         uses:
             - 'actions/setup-python@v4'
-    'iloveitaly/github-action-localias@master':
-        ref: 'master'
-        commit: 'sha1-b199a2c27d2a0ce8a73e4dd70eae1113decb0d44'
-        owner_id: 150855
-        repo_id: 898107266
     'jdx/mise-action@v5':
         ref: 'v5'
         commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'
