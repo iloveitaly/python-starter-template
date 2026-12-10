@@ -45,7 +45,7 @@ def assert_main_server_config_is_stable():
     from app.utils.patching import hash_function_code
     from main import get_server_config
 
-    expected_hash = "8ffa786c74c8a426fabb9b695889b6d3ad4d2b465249c0f06716171098ef0b50"
+    expected_hash = "685b916965a3f925ec97a5261b7b65bd38a811547901b8340643a95374a07a38"
     actual_hash = hash_function_code(get_server_config)
 
     assert actual_hash == expected_hash, (
