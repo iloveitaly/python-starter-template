@@ -23,14 +23,10 @@ def get_server_config():
     if is_development():
         additional_args = {
             "reload": True,
-            "reload_excludes": [
-                # Provide literal directory names, no wildcards
-                "tmp",
-                "web",  # This automatically covers web/node_modules
-                "tests",
-                ".venv",  # Good to be explicit if it lives in the root
-                ".git",
-            ],
+            # watch only app/ instead of repo root + reload_excludes: uvicorn passes
+            # watch_filter=None to watchfiles and only filters post-yield, so watchfiles
+            # still logs writes to tmp/dekit/py_dev.log in a self-triggering loop
+            "reload_dirs": ["app"],
         }
 
     PORT = env.int("PORT")
