@@ -1,5 +1,5 @@
 # NOTE: for development use only, do not run this compose in production!
-# ports are not exposed, instead dynamic orb domains are used
+# Host ports are not published; services use OrbStack (*.orb.local) on macOS and docker-hosts (*.internal) on Linux/CI.
 services:
   # port 5432
   postgres:
@@ -11,8 +11,6 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-    ports:
-      - ${CI:+5432}:5432
     volumes:
       - app_postgres_data:/var/lib/postgresql/
     healthcheck:
@@ -31,8 +29,6 @@ services:
     # NOTE you'll probably need to drop this value for your production environment which will lag edge releases
     image: redis:8
     restart: unless-stopped
-    ports:
-      - ${CI:+6379}:6379
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping"]
       # Use a 24-hour interval trick to disable ongoing background healthchecks after the container reaches a healthy state.
@@ -50,9 +46,6 @@ services:
   mailpit:
     image: axllent/mailpit
     restart: unless-stopped
-    ports:
-      - ${CI:+1025}:1025
-      - ${CI:+8025}:8025
     volumes:
       - mailpit_data:/data
     environment:
@@ -67,8 +60,6 @@ services:
   geoip:
     image: ghcr.io/observabilitystack/geoip-api:latest
     restart: unless-stopped
-    ports:
-      - ${CI:+8080}:8080
     healthcheck:
       # Image ships with curl and /actuator/health
       test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health"]
@@ -96,9 +87,6 @@ services:
       # pytest opens a chisel reverse tunnel from host 127.0.0.1 to container 127.0.0.1 on this port
       LOOPHOLE_MAP: |
         "127.0.0.1:${PYTHON_TEST_SERVER_PORT:?}": ${PYTHON_TEST_SERVER_HOST:?}
-    ports:
-      - ${CI:+3000}:3000
-      - ${CI:+3001}:3001
     healthcheck:
       # TCP open is enough; :3000 is Playwright websocket and :3001 is chisel reverse-tunnel server
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3000 && exec 4<>/dev/tcp/127.0.0.1/3001'"]
