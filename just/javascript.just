@@ -58,6 +58,7 @@ js_dev:
 	[[ -d {{WEB_DIR}}/node_modules ]] || just js_setup
 	# if the server doesn't quit perfectly, it can still consume the port, let's avoid having to think about that
 	kill -9 $(lsof -t -i :${JAVASCRIPT_SERVER_PORT}) 2>/dev/null || true
+	kill -9 $(lsof -t -i :${JAVASCRIPT_DEVTOOLS_PORT}) 2>/dev/null || true
 	{{_pnpm}} run dev
 
 # build a production javascript bundle, helpful for running e2e python tests
