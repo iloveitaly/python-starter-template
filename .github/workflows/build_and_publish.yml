@@ -36,7 +36,8 @@ env:
   # dev tools must be installed in CI as well
   MISE_ENV: dev
 
-# Action versions are managed and locked to immutable commit SHAs in actions.lock
+# Action SHAs are locked in actions.lock; workflows keep floating major tags so `gh actions-lock --relock`
+# advances minor/patch updates automatically (full semver tags aren't auto-bumped; `version-ref` info is expected).
 jobs:
   # NOTE there is no global timeout minutes, so we need to set it on each job :/
 

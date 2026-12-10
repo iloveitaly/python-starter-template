@@ -264,7 +264,8 @@ tooling_upgrade: _dev_only && _mise_web_version_sync _js_sync-engine-versions _m
 	mise lock
 	git add .config/mise*~(*/|*).local*(toml|lock) "{{JAVASCRIPT_PACKAGE_JSON_PATH}}"
 
-	# pins live in .github/workflows/actions.lock; workflows keep major version tags
+	# Keep floating major tags in workflows so `--relock` advances SHAs in actions.lock automatically;
+	# full semver tags aren't auto-bumped. The `version-ref` info notice is expected and non-blocking.
 	gh extension install github/gh-actions-lock --pin v0.5.1
 	gh actions-lock --relock
 	git add .github/workflows .github/actions
