@@ -86,6 +86,7 @@ Pay careful attention to these instructions when running tests, generating datab
 - When addressing review feedback, apply the underlying lesson to comparable code added or changed on the branch, not just the commented location.
 - Run `just` to understand the more important workflow commands.
   - Run `just --list` to see all available pre-written workflow development commands.
+- To reload `just dev` services in place (including picking up `env/*.sh` and `dekit.yaml` changes), run `dekit reload --yes && dekit restart +app --wait --wait-timeout 60s` instead of re-running `just dev` (which blocks on `dekit attach`). Swap `+app` for `+server`, `+watcher`, or `'**'` to target servers, watchers, or all tasks including `db_seed` and `chrome_tunnel`.
 - **IMPORTANT:** Never manually set environment variables that are required. You can set optional variables for debugging, but any missing required environment variables is an error that should be reported and you should stop your work immediately.
 - Do not worry about cleaning up the environment. This is done automatically.
 - Run python code with `uv run python`
