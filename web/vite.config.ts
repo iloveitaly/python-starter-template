@@ -11,6 +11,10 @@ import { sentryReactRouter } from "@sentry/react-router/vite"
 import tailwindcss from "@tailwindcss/vite"
 
 const JAVASCRIPT_SERVER_PORT = process.env.JAVASCRIPT_SERVER_PORT
+const JAVASCRIPT_DEVTOOLS_PORT = process.env.JAVASCRIPT_DEVTOOLS_PORT
+const devtoolsPort = JAVASCRIPT_DEVTOOLS_PORT
+  ? Number.parseInt(JAVASCRIPT_DEVTOOLS_PORT, 10)
+  : undefined
 
 function getModePlugins(config: ConfigEnv): PluginOption[] {
   // when `typegen` is run, the import.meta.* vars are not set
@@ -142,7 +146,19 @@ export default defineConfig((config) => ({
   },
   plugins: [
     // needs to go first, and needs to be conditional!
-    config.mode === "development" && reactRouterDevTools(),
+    // pin a per-worktree port so multiple git worktrees/projects don't collide on default :4206 and chrome_tunnel can forward it
+    // pass port to both server and client bus because vite pre-bundling skips @tanstack/devtools-vite's port transform
+    config.mode === "development" &&
+      reactRouterDevTools(
+        devtoolsPort
+          ? {
+              tanstackViteConfig: {
+                eventBusConfig: { port: devtoolsPort },
+              },
+              tanstackClientBusConfig: { port: devtoolsPort },
+            }
+          : undefined,
+      ),
     tailwindcss(),
     reactRouter(),
     // `?react` to end of SVG imports to transform to React components
