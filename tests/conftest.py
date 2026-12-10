@@ -156,6 +156,7 @@ def pytest_configure(config: Config):
 
     config.option.playwright_console_ignore = [
         # ignore console errors from third-party services using dummy dev keys
+        {"domain": "googletagmanager.com"},
         {"domain": "posthog.com"},
         {"domain": "sentry.io"},
     ]
