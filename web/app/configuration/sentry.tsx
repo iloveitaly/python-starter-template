@@ -9,7 +9,8 @@ import {
 import * as Sentry from "@sentry/react"
 import * as SentryReactRouter from "@sentry/react-router"
 
-if (isProduction()) {
+// sentry browser replay and feedback integrations require browser globals because root.tsx runs in node during prerender
+if (typeof window !== "undefined" && isProduction()) {
   Sentry.init({
     dsn: requireEnv("VITE_SENTRY_DSN"),
 
