@@ -1,0 +1,49 @@
+[analysis]
+return-type-inference = "always"
+
+[environment]
+# target linux to match CI and production (avoids Windows-only signal warnings while preserving macOS dev parity)
+python-platform = "linux"
+
+[project-manager]
+# enables uv workspace metadata integration for rules like missing-direct-dependency
+project = "uv"
+
+[rules]
+blanket-ignore-comment = "error"
+disjoint-cast = "error"
+division-by-zero = "error"
+dynamic-function-decorator-return = "error"
+invalid-legacy-positional-parameter = "error"
+mismatched-enum-name = "error"
+mismatched-namedtuple-name = "error"
+mismatched-sentinel-name = "error"
+missing-direct-dependency = "error"
+missing-override-decorator = "error"
+missing-type-argument = "error"
+possibly-missing-attribute = "error"
+possibly-missing-import = "error"
+possibly-unresolved-reference = "error"
+redundant-condition-strict = "error"
+unsound-assignment = "error"
+unsound-return = "error"
+unsound-yield = "error"
+unsupported-dynamic-base = "error"
+
+[src]
+exclude = [
+    # exclude our local package clones
+    "pypi",
+    # migrations are autogen'd
+    "migrations/versions",
+    "migrations/seed.py",
+    "playground.py",
+    # don't make playing less fun and force types
+    "playground",
+    ".copier",
+    "tmp",
+]
+
+[terminal]
+# treat warnings (unused ignores, deprecations, redundant conditions) as lint failures
+error-on-warning = true

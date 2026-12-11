@@ -4,7 +4,7 @@ version = "0.1.0"
 description = ""
 requires-python = ">=3.14"
 dependencies = [
-    "activemodel>=0.24.1",
+    "activemodel>=0.26.0",
     "aiosmtplib>=5.1.2",
     "alembic>=1.19.0",
     "alembic-postgresql-enum>=1.10.0",
@@ -58,6 +58,10 @@ dependencies = [
     "phonenumbers>=8.13.0",
     "capi-param-builder-python>=1.3.0",
     "device-detector>=6.5.1",
+    "starlette>=1.10.0",
+    "httpx>=0.29.0",
+    "marshmallow>=4.4.0",
+    "fastapi-cli>=0.0.34",
 ]
 
 [dependency-groups]
@@ -89,9 +93,7 @@ dev = [
     "psutil>=7.2.2",
     "covdefaults>=2.3.0",
     "coverage>=7.15.4",
-    "deptry>=0.25.1",
     "ipython>=9.16.1",
-    "pyright[nodejs]>=1.1.414",
     "pytest-asyncio>=1.4.0",
     "pytest-celery[redis]>=1.3.0",
     "pytest-celery-utils>=0.1.2",
@@ -110,9 +112,9 @@ dev = [
     "polyfactory>=2.20.0",
     "squawk-cli>=2.62.0",
     "detect-shadowed-modules>=0.2.0",
-    "generate-fastapi-typed-routes>=0.4.0",
+    "generate-fastapi-typed-routes>=0.6.0",
     "react-router-routes>=0.4.2",
-    "pytest-playwright-artifacts>=0.4.0",
+    "pytest-playwright-artifacts>=0.6.0",
     "pytest-playwright-pause>=0.1.0",
     "pytest-line-runner>=0.1.0",
     "faker>=40.36.0",
@@ -120,6 +122,7 @@ dev = [
     "truststore>=0.10.4",
     "httpx2-pytest>=1.0.1",
     "termcolor>=3.3.0",
+    "ty>=1.4.0",
 ]
 
 # this configuration is VERY important! Without this `--no-editable` flag when building for production will
@@ -142,33 +145,6 @@ build-backend = "uv_build"
 # avoids the src/ directory structure
 module-root = ""
 module-name = "app"
-
-[tool.pyright]
-exclude = [
-    # standard excludes that get wiped out with this custom configuration
-    "**/node_modules",
-    "**/__pycache__",
-    "**/.*",
-
-    ".venv",
-    # exclude our local package clones
-    "pypi",
-    # sometimes python code can be bundled in node repos
-    "web/node_modules",
-    # migrations are autogen'd
-    "migrations/versions",
-    "migrations/seed.py",
-    "playground.py",
-
-    # don't make playing less fun and force types
-    "playground",
-    ".copier",
-    "tmp",
-]
-# https://github.com/microsoft/pylance-release/blob/71dcf9409c5ba65f1138069ac80ae9e2122d7867/USING_WITH_PYRIGHT.md
-# the above documentation seems out of date: autoSearchPaths and extraPaths is deprecated
-extraPaths = []  # Include paths from PYTHONPATH env var and .env definition
-typeCheckingMode = "standard"
 
 [tool.djlint]
 ignore = "H030,H031"
@@ -199,18 +175,11 @@ rev = "orbstack-socket"
 git = "https://github.com/iloveitaly/icecream.git"
 rev = "exclude-tests"
 
-[tool.uv.sources.activemodel]
-git = "https://github.com/iloveitaly/activemodel.git"
-rev = "attribute-was"
-
 [tool.uv.sources.structlog-config]
 git = "https://github.com/iloveitaly/structlog-config.git"
 
 [tool.uv.sources.beautiful-traceback]
 git = "https://github.com/iloveitaly/beautiful-traceback.git"
-
-[tool.uv.sources.pytest-playwright-artifacts]
-git = "https://github.com/iloveitaly/pytest-playwright-artifacts.git"
 
 [tool.uv.sources.pytest-playwright-visual-snapshot]
 git = "https://github.com/iloveitaly/pytest-playwright-visual-snapshot.git"
@@ -219,5 +188,5 @@ rev = "master"
 [tool.uv.sources.ipython-playground]
 git = "https://github.com/iloveitaly/ipython-playground.git"
 
-[tool.uv.sources.generate-fastapi-typed-routes]
-git = "https://github.com/iloveitaly/generate-fastapi-typed-routes.git"
+[tool.uv.sources.funcy-pipe]
+git = "https://github.com/iloveitaly/funcy-pipe.git"
