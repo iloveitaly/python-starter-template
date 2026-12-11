@@ -1,5 +1,5 @@
+import funcy_pipe as fp
 import usaddress
-from funcy import project
 
 
 def parse_address(input_str: str) -> dict[str, str]:
@@ -20,7 +20,13 @@ def parse_address(input_str: str) -> dict[str, str]:
         "OccupancyType",
         "OccupancyIdentifier",
     ]
-    address1 = " ".join(project(parsed, addr_keys).values()).strip()  # pyright: ignore[reportAttributeAccessIssue]
+    address1 = (
+        parsed
+        | fp.project(addr_keys)
+        | fp.itervalues
+        | fp.str_join(" ")
+        | fp.pipe(str.strip)
+    )
 
     return {
         "address1": address1,
