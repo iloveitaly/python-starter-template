@@ -58,11 +58,9 @@ def postgres_version() -> str:
 
     with get_engine().connect() as conn:
         pg_version = conn.execute(sa.text("SHOW server_version")).scalar()
-        assert pg_version
+        assert isinstance(pg_version, str)
         # Extract major.minor version from full version string
-        pg_version = pg_version.split()[0]
-
-    return pg_version
+        return str(pg_version).split()[0]
 
 
 def redis_version() -> str:
@@ -71,6 +69,7 @@ def redis_version() -> str:
     redis_info = get_redis().info()
     assert not inspect.isawaitable(redis_info), "Redis info should not be awaitable"
     redis_version = redis_info["redis_version"]
+    assert isinstance(redis_version, str)
 
     return redis_version
 

@@ -89,19 +89,7 @@ py_lint +FILES=".":
 		uvx detect-shadowed-modules@latest || exit_code=$?
 		ast-grep scan -c .config/lint/sgconfig.yml --error --filter '^py-' --format github || exit_code=$?
 
-		uv run pyright {{FILES}} --outputjson > pyright_report.json || exit_code=$?
-		# TODO this is a neat trick, we should use it in other places too + document
-		# https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/workflow-commands-for-github-actions#setting-a-warning-message
-		# https://github.com/jakebailey/pyright-action/blob/b7d7f8e5e5f195796c6f3f0b471a761a115d3b2c/src/main.ts#L62
-		jq -r \
-		--arg root "$GITHUB_WORKSPACE/" \
-		'
-			.generalDiagnostics[] |
-			.file as $file |
-			($file | sub("^\\Q\($root)\\E"; "")) as $rel_file |
-			"::\(.severity) file=\($rel_file),line=\(.range.start.line),endLine=\(.range.end.line),col=\(.range.start.character),endColumn=\(.range.end.character)::\($rel_file):\(.range.start.line): \(.message)"
-		' < pyright_report.json
-		rm pyright_report.json
+		uv run ty check --config-file .config/lint/ty.toml --output-format=github {{FILES}} || exit_code=$?
 
 		# check jinja2 template language
 		uv run j2lint --extensions j2,html {{JINJA_TEMPLATE_DIR}} --json > j2link_report.json || exit_code=$?
@@ -110,7 +98,7 @@ py_lint +FILES=".":
 	else
 		uv run ruff check {{FILES}} || exit_code=$?
 		uv run ruff format --check {{FILES}} || exit_code=$?
-		uv run pyright {{FILES}} || exit_code=$?
+		uv run ty check --config-file .config/lint/ty.toml {{FILES}} || exit_code=$?
 		uvx detect-shadowed-modules@latest || exit_code=$?
 		uv run j2lint --extensions j2,html {{JINJA_TEMPLATE_DIR}} || exit_code=$?
 		ast-grep scan -c .config/lint/sgconfig.yml --error --filter '^py-' || exit_code=$?
@@ -119,11 +107,6 @@ py_lint +FILES=".":
 	# TODO should only run if {{FILES}} contains a template
 	# NOTE djlint does *not* check jinja syntax, only HTML. GH friendly output is automatically enabled.
 	uv run djlint {{JINJA_TEMPLATE_DIR}} --profile=jinja
-
-	# TODO right now, this tool doesn't work with manual maps :/
-	# TODO https://github.com/fpgmaas/deptry/issues/610#issue-2190147786
-	# TODO https://github.com/fpgmaas/deptry/issues/740
-	# uv tool run deptry --experimental-namespace-package . || exit_code=$?
 
 	if [[ -n "${exit_code:-}" ]]; then
 		echo "One or more commands failed"
@@ -137,7 +120,7 @@ py_lint_fix:
 
 	uv run djlint --profile=jinja --reformat {{JINJA_TEMPLATE_DIR}}
 
-	# NOTE pyright and other linters do not have an automatic fix flow
+	# NOTE ty and other linters do not have an automatic fix flow
 
 # build js for py e2e tests
 py_js-build:

@@ -1,5 +1,6 @@
 import hashlib
 import sys
+from typing import Any
 
 import pytest
 from facebook_business.adobjects.serverside.event import Event
@@ -46,7 +47,7 @@ def make_request(
 class FakeEventRequest:
     def __init__(
         self,
-        sent: list[dict],
+        sent: list[dict[str, Any]],
         error: RuntimeError | None,
         *,
         pixel_id: str,
@@ -63,7 +64,7 @@ class FakeEventRequest:
         if self.error:
             raise self.error
 
-        payload: dict = {"data": [event.normalize() for event in self.events]}
+        payload: dict[str, Any] = {"data": [event.normalize() for event in self.events]}
         if self.test_event_code:
             payload["test_event_code"] = self.test_event_code
         self.sent.append(payload)
@@ -78,7 +79,7 @@ def setup_facebook_mocks(monkeypatch, *, error: RuntimeError | None = None):
 
     monkeypatch.setattr(fb, "FacebookAdsApi", _NoopApi)
 
-    sent: list[dict] = []
+    sent: list[dict[str, Any]] = []
     monkeypatch.setattr(
         fb,
         "EventRequest",

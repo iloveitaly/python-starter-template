@@ -49,7 +49,7 @@ class User(BaseModel, TimestampsMixin, SoftDeletionMixin, table=True):
     last_active_at: ZonedDateTime | None = None
     "last time the user had an active session"
 
-    api_key: TypeID | None = Field(
+    api_key: TypeID[str] | None = Field(
         sa_column=Column(
             TypeIDType(API_KEY_PREFIX), nullable=True, unique=True, index=True
         ),
@@ -60,7 +60,7 @@ class User(BaseModel, TimestampsMixin, SoftDeletionMixin, table=True):
     def generate_api_key(self):
         api_key = TypeID(API_KEY_PREFIX)
 
-        self.api_key = api_key  # type: ignore
+        self.api_key = api_key
         self.save()
 
         return api_key
