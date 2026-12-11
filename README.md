@@ -870,6 +870,19 @@ worker: rq worker --with-scheduler -w rq.worker.SpawnWorker
 * `httpie` has a great desktop app for API testing
 * Raycast + UUID extension is great for helping with type IDs
 
+### `.well-known`,`security.txt`, etc
+
+Add `web/public/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)) to publish vulnerability disclosure contact info. Vite copies `web/public/` into the build output and `app/routes/static.py` serves it directly as `text/plain`:
+
+```text
+Contact: mailto:security@example.com
+Expires: 2027-12-31T00:00:00Z
+Preferred-Languages: en
+Canonical: https://example.com/.well-known/security.txt
+```
+
+`Contact:` and `Expires:` are required (RFC 9116 recommends setting `Expires:` at most 1 year out and refreshing it annually).
+
 ### Data Model / ORM
 
 * You should use `BigInt` instead of `int` for field types
