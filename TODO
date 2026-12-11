@@ -5,7 +5,6 @@ https://github.com/adamchainz/patchy - helpful lower level patching library
 https://github.com/simonw/research/tree/main/tre-python-binding#readme is there a drop in regex replacement that is much faster?
 https://github.com/deepankarm/pyleak - neat thread leak detector
 https://github.com/fastapi/sqlmodel/pull/1345 - sa_type type fix so we can remove ignores. Update once it's merged.
-https://docs.basedpyright.com/v1.36.0/benefits-over-pyright/baseline/ we should use this instead of pyright?
 better configuration py module: autoload and call configure() if it exists
 custom default fastapi 500 error handler https://grok.com/share/bGVnYWN5_fe5638b4-5f0b-4cca-afe6-369468eb5f2e
 watch out for frozen dataclasses in excpetions https://grok.com/share/bGVnYWN5_914c248a-4efc-4b24-b05e-2deb11197554
@@ -14,7 +13,6 @@ https://github.com/gotcha/ipdb/blob/5b5c8683e2a3ac7fddc4013d3863c8086e23a639/ipd
 should consume react router routes and only respond to those routes in glob tied to the static host route
 limit FE dynamic routes to generated react router routes
 https://github.com/jd/tenacity - use this instead of backoff
-https://github.com/astral-sh/ty?tab=readme-ov-file - new type checker, after it is out of beta
 I think we should adopt a `lib/` for any code that, in a perfect world, should be extracted out into a library.
 https://grok.com/share/bGVnYWN5_8e8c1718-b3dc-4b32-95a3-61b85ab2be3e figure out how to limit threads that the async pool uses via an ENV var, useful for avoiding complex py-spy dumps in development
 https://github.com/pydantic/pydantic-extra-types
