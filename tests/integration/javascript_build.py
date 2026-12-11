@@ -25,7 +25,7 @@ from tests.log import log
 from tests.raw_utils import banner
 
 _build_done = threading.Event()
-_build_process: subprocess.Popen | None = None
+_build_process: subprocess.Popen[str] | None = None
 
 # Build state file, the mtime is used to trigger new js builds
 BUILD_STATE_FILE = root / "tmp" / ".js_build_success"

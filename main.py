@@ -73,4 +73,5 @@ if __name__ == "__main__":
 
     check_fastapi_cli()
 
-    uvicorn.run(**get_server_config())
+    # get_server_config() is hash-locked by assert_main_server_config_is_stable and returns a heterogeneous dict
+    uvicorn.run(**get_server_config())  # ty: ignore[invalid-argument-type]

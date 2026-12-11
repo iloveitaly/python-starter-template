@@ -58,5 +58,4 @@ def main() -> None:
         randomize_stripe_checkout_and_payment_ids()
 
 
-if __name__ == "__main__":
-    main()
+main()

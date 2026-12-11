@@ -20,7 +20,7 @@ GEOIP_BASE_URL = env.base_url("GEOIP_BASE_URL")
 GEOIP_TIMEOUT_SECONDS = 0.1
 
 # arbitrary bound so unique IPs cannot grow memory without limit
-_geoip_cache: LRUCache = LRUCache(maxsize=1_024)
+_geoip_cache: LRUCache[object, object] = LRUCache(maxsize=1_024)
 _geoip_client = httpx2.Client(
     base_url=GEOIP_BASE_URL,
     timeout=GEOIP_TIMEOUT_SECONDS,

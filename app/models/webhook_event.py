@@ -7,7 +7,7 @@ Example payload:
 >>> to_json(StreamingOrder.sample().webhook("streaming_order.created").model_json_schema())
 """
 
-from typing import Literal, get_args
+from typing import Any, Literal, get_args
 
 from pydantic import BaseModel as PydanticBaseModel
 from typeid import TypeID
@@ -39,9 +39,9 @@ class WebhookBase(PydanticBaseModel):
     """
 
     type: WebhookTypesType
-    id: TypeID
+    id: TypeID[str]
 
-    def payload(self) -> dict:
+    def payload(self) -> dict[str, Any]:
         "generates a JSON of the more complex data payload model structure in your subclass"
 
         return self.model_dump(mode="json")
@@ -83,7 +83,7 @@ class WebhookEvent(BaseModel, TimestampsMixin, table=True):
     type: str = Field(index=True, min_length=1)
     "application event name (e.g. 'ticket.paid') used for routing/observability"
 
-    payload: dict = Field(sa_type=JSONB)
+    payload: dict[str, object] = Field(sa_type=JSONB)
     "JSON body sent to destination as the POST request payload"
 
     failed_at: Instant | None = None
@@ -92,14 +92,14 @@ class WebhookEvent(BaseModel, TimestampsMixin, table=True):
     succeeded_at: Instant | None = None
     "timestamp when delivery last succeeded (used to prevent resends)"
 
-    originating_id: TypeID | None = Field(
+    originating_id: TypeID[str] | None = Field(
         default=None,
         index=True,
-        sa_type=TypeIDType.raw(),  # type: ignore[arg-type]
+        sa_type=TypeIDType.raw(),
     )
     "identifier of the domain object this event refers to, if any"
 
-    response_payload: dict | None = Field(sa_type=JSONB, default=None)
+    response_payload: dict[str, object] | None = Field(sa_type=JSONB, default=None)
     "JSON body received from the destination as the POST response payload"
 
     @classmethod

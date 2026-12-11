@@ -25,7 +25,7 @@ def test_queue_webhook_skips_when_no_endpoint(monkeypatch):
 
     TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     ).queue_webhook()
 
     assert WebhookEvent.count() == 0
@@ -49,7 +49,7 @@ def test_queue_webhook_enqueues_and_processes_success(
     # since sync_celery is used, the webhook will be processed eagerly
     TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     ).queue_webhook()
 
     assert WebhookEvent.count() == 1
@@ -83,7 +83,7 @@ def test_process_webhook_skips_if_already_succeeded(monkeypatch, httpx2_mock):
 
     webhook_data = TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     )
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)
@@ -114,7 +114,7 @@ def test_process_webhook_records_json_response_payload(
 
     webhook_data = TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     )
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)
@@ -146,7 +146,7 @@ def test_process_webhook_records_empty_dict_for_non_json_response(
 
     webhook_data = TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     )
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)
@@ -179,7 +179,7 @@ def test_process_webhook_handles_empty_response_body(
 
     webhook_data = TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     )
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)
@@ -212,7 +212,7 @@ def test_process_webhook_errors_on_invalid_host(httpx2_mock, sync_celery, monkey
 
     webhook_data = TestWebhook(
         type="order.created",
-        id=random_fake_object_id,  # type: ignore
+        id=random_fake_object_id,
     )
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)

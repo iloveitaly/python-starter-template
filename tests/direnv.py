@@ -52,6 +52,7 @@ def run_just_recipe(recipe: str, **kwargs) -> str:
         **kwargs,
     )
 
+    assert isinstance(result.stdout, str)
     return result.stdout
 
 

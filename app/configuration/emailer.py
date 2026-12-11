@@ -38,7 +38,9 @@ def configure_mailer():
 
 
 def render_email(
-    template_path: str, context: dict, layout_path: str = "mail/layout.html"
+    template_path: str,
+    context: dict[str, object],
+    layout_path: str = "mail/layout.html",
 ) -> tuple[str, str]:
     """
     Renders an email template into HTML and plaintext versions
@@ -64,7 +66,7 @@ def mail(
     to: str,
     subject: str,
     template_path: str,
-    context: dict | None = None,
+    context: dict[str, object] | None = None,
     from_address: str | None = None,
     cc: list[str] | None = None,
     bcc: list[str] | None = None,

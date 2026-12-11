@@ -16,7 +16,7 @@ class _WhereResult(Protocol):
 
 class _SluggableModel(Protocol):
     # SQLModel fields are regular Python values on instances, but SQLAlchemy
-    # descriptors on the model class. Pyright cannot represent that dual shape.
+    # descriptors on the model class. Static type checkers cannot represent that dual shape.
     id: Any
     slug: Any
 
@@ -31,9 +31,10 @@ class _SluggableModel(Protocol):
 
 def _slug_row_exists(instance: _SluggableModel, candidate: str) -> bool:
     model_cls = instance.__class__
-    conditions = [model_cls.slug == candidate]
+    # protocol attributes are instance-only, but SQLModel exposes column descriptors on the class
+    conditions = [model_cls.slug == candidate]  # ty: ignore[missing-attribute]
     if not instance.is_new():
-        conditions.append(model_cls.id != instance.id)
+        conditions.append(model_cls.id != instance.id)  # ty: ignore[missing-attribute]
 
     return model_cls.where(*conditions).no_autoflush().exists()
 

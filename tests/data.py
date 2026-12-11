@@ -7,6 +7,8 @@ that the system works properly in production.
 
 from random import choice
 
+from pydantic import BaseModel as PydanticBaseModel
+
 # Realistic zip codes to use in tests, faker does not generate correct zip codes
 REAL_ZIP_CODES = [
     "40145",
@@ -118,38 +120,45 @@ def real_zip_code():
     return choice(REAL_ZIP_CODES)
 
 
-# location is (longitude, latitude)
+class _RealLocation(PydanticBaseModel):
+    # location is (longitude, latitude)
+    location: tuple[float, float]
+    city: str
+    state: str
+    zip_code: str
+
+
 REAL_LOCATIONS = [
-    {
-        "location": (-74.006, 40.7128),
-        "city": "New York",
-        "state": "NY",
-        "zip_code": "10001",
-    },
-    {
-        "location": (-118.2437, 34.0522),
-        "city": "Los Angeles",
-        "state": "CA",
-        "zip_code": "90210",
-    },
-    {
-        "location": (-122.4194, 37.7749),
-        "city": "San Francisco",
-        "state": "CA",
-        "zip_code": "94101",
-    },
-    {
-        "location": (-104.9903, 39.7589),
-        "city": "Denver",
-        "state": "CO",
-        "zip_code": "80201",
-    },
-    {
-        "location": (-112.0740, 33.4483),
-        "city": "Phoenix",
-        "state": "AZ",
-        "zip_code": "85001",
-    },
+    _RealLocation(
+        location=(-74.006, 40.7128),
+        city="New York",
+        state="NY",
+        zip_code="10001",
+    ),
+    _RealLocation(
+        location=(-118.2437, 34.0522),
+        city="Los Angeles",
+        state="CA",
+        zip_code="90210",
+    ),
+    _RealLocation(
+        location=(-122.4194, 37.7749),
+        city="San Francisco",
+        state="CA",
+        zip_code="94101",
+    ),
+    _RealLocation(
+        location=(-104.9903, 39.7589),
+        city="Denver",
+        state="CO",
+        zip_code="80201",
+    ),
+    _RealLocation(
+        location=(-112.0740, 33.4483),
+        city="Phoenix",
+        state="AZ",
+        zip_code="85001",
+    ),
 ]
 
 
@@ -159,12 +168,12 @@ def random_geolocation_point():
     from app.models.data.geolocation_point import GeolocationPoint
 
     location_data = choice(REAL_LOCATIONS)
-    lon, lat = location_data["location"]
+    lon, lat = location_data.location
 
     return GeolocationPoint(
         lat=lat,
         lon=lon,
-        city=location_data["city"],
-        state=location_data["state"],
-        postal_code=location_data["zip_code"],
+        city=location_data.city,
+        state=location_data.state,
+        postal_code=location_data.zip_code,
     )

@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import Any, Self
 from urllib.parse import urlparse
 
 import httpx2
@@ -30,7 +31,7 @@ class MailpitClient:
     def __init__(self, base_url: str | None = None):
         self._client = httpx2.Client(base_url=base_url or default_mailpit_api_url())
 
-    def __enter__(self):
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, exc_type, exc, tb):
@@ -43,17 +44,17 @@ class MailpitClient:
         response = self._client.delete("/messages")
         response.raise_for_status()
 
-    def list_messages(self, *, limit: int = 50) -> list[dict]:
+    def list_messages(self, *, limit: int = 50) -> list[dict[str, Any]]:
         response = self._client.get("/messages", params={"limit": limit})
         response.raise_for_status()
         return response.json()["messages"]
 
-    def get_message(self, message_id: str) -> dict:
+    def get_message(self, message_id: str) -> dict[str, Any]:
         response = self._client.get(f"/message/{message_id}")
         response.raise_for_status()
         return response.json()
 
-    def only_last_message(self) -> dict:
+    def only_last_message(self) -> dict[str, Any]:
         messages = self.list_messages(limit=2)
         assert len(messages) == 1, (
             f"Expected exactly one Mailpit message, found {len(messages)}"

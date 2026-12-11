@@ -21,7 +21,7 @@ There are some nuances we need to consider:
 import mimetypes
 import re
 from pathlib import Path
-from typing import ClassVar
+from typing import ClassVar, override
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
@@ -100,6 +100,7 @@ class GZipStaticFiles(StaticFiles):
     # TODO for hashed asset files, we should add a very long cache header: public, max-age=31536000, immutable
     # TODO should we assert against the three possible types we would expecvt here?
 
+    @override
     async def get_response(self, path: str, scope: Scope):
         # GZipMiddleware checks the scope for HTTP
         if scope["type"] == "http":
@@ -221,13 +222,10 @@ def mount_public_directory(app: FastAPI):
 
         # if an abs path to to a public/ file (like robots.txt) is specified by the request, that file will be served directly
 
-        args = {}
-
         # if you prerender `/` a .html file an additional HTML file is generated which is used to load the front page
         # it's also possible that additional HTML files are used or generated which should also not be cached
-        if str(fp).endswith(".html"):
-            args["headers"] = HTML_NOCACHE_HEADERS.copy()
+        headers = HTML_NOCACHE_HEADERS.copy() if str(fp).endswith(".html") else None
 
-        return FileResponse(fp, **args)
+        return FileResponse(fp, headers=headers)
 
     return app

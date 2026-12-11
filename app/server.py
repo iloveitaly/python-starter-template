@@ -28,22 +28,6 @@ from .routes.static import mount_public_directory
 from .routes.unauthenticated import unauthenticated_api
 from .routes.unauthenticated_html import unauthenticated_html
 
-# used when generating openapi spec
-fast_api_args = {"version": BUILD_COMMIT}
-
-# disable API documentation in production
-if is_productionish():
-    fast_api_args = {
-        "docs_url": None,
-        "redoc_url": None,
-        "openapi_url": None,
-    }
-else:
-    fast_api_args = {
-        "debug": True,
-    }
-
-
 COMMON_ERROR_RESPONSES: dict[int | str, dict[str, t.Any]] = {
     400: {"model": ErrorResponse},
     401: {"model": ErrorResponse},
@@ -63,10 +47,15 @@ This causes the definitions to end up in the openapi spec and properly typed on 
 https://github.com/fastapi/fastapi/blob/master/fastapi/openapi/utils.py#L457-L477
 """
 
-# TODO not possible to type this properly :/ https://github.com/python/typing/discussions/1501
 # NOTE `api_app` and not `app` is used intentionally here to make imports more specific
 api_app = FastAPI(
-    **fast_api_args,  # type: ignore
+    # used when generating openapi spec
+    version=BUILD_COMMIT,
+    debug=not is_productionish(),
+    # disable API documentation in production
+    docs_url=None if is_productionish() else "/docs",
+    redoc_url=None if is_productionish() else "/redoc",
+    openapi_url=None if is_productionish() else "/openapi.json",
     default_response_class=ORJSONSortedResponse,
     responses=COMMON_ERROR_RESPONSES,
 )

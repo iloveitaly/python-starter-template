@@ -1,4 +1,5 @@
 import re
+from typing import override
 
 import sentry_sdk
 import sentry_sdk.integrations
@@ -26,6 +27,7 @@ class SinkholeTransport(Transport):
     https://docs.sentry.io/platforms/python/configuration/options/#transport
     """
 
+    @override
     def capture_envelope(self, envelope) -> None:
         from app import log
 

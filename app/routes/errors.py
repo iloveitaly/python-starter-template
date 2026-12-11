@@ -121,7 +121,7 @@ class EarlyResponseException(Exception):
     def __init__(
         self,
         *,
-        data: dict | BaseModel,
+        data: dict[str, object] | BaseModel,
         status: int = status.HTTP_200_OK,
     ):
         if isinstance(data, BaseModel):
@@ -252,8 +252,17 @@ def register_exception_handlers(app: FastAPI):
         except ValueError:
             code = "HTTP_ERROR"
 
-        message = exc.detail if isinstance(exc.detail, str) else "An error occurred."
-        details = None if isinstance(exc.detail, str) else {"detail": exc.detail}
+        # FastAPI's HTTPException widens StarletteHTTPException.detail beyond str at runtime
+        message = (
+            exc.detail
+            if isinstance(exc.detail, str)  # ty: ignore[redundant-condition-strict]
+            else "An error occurred."
+        )
+        details = (
+            None
+            if isinstance(exc.detail, str)  # ty: ignore[redundant-condition-strict]
+            else {"detail": exc.detail}
+        )
 
         return JSONResponse(
             status_code=exc.status_code,

@@ -4,7 +4,7 @@ import app
 from app.environments import is_development
 
 
-def render_template(template_path: str, context: dict):
+def render_template(template_path: str, context: dict[str, object]):
     env = Environment(
         loader=FileSystemLoader(app.root / "app/templates"),
         autoescape=select_autoescape(["html", "xml"]),

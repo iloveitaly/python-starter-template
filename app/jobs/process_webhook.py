@@ -1,3 +1,5 @@
+from typing import Literal
+
 import httpx2
 from typeid import TypeID
 from whenever import Instant
@@ -14,7 +16,7 @@ class WebhookDeliveryError(Exception):
 
 
 @celery_app.task(base=BaseTaskWithRetry)
-def perform(event_id: TypeID) -> None:
+def perform(event_id: TypeID[Literal["wh"]]) -> None:
     from app.models.webhook_event import WebhookEvent
 
     event = WebhookEvent.one(event_id)

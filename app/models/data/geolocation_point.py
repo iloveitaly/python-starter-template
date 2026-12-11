@@ -46,7 +46,7 @@ class GeolocationPoint(PydanticBaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def convert_tuple(cls, data: Any) -> dict | Any:
+    def convert_tuple(cls, data: Any) -> dict[str, float] | Any:
         if isinstance(data, tuple) and len(data) == 2:
             return {
                 "lat": data[1],

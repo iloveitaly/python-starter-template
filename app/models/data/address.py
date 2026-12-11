@@ -123,7 +123,7 @@ class Address(PydanticBaseModel):
         match = us.states.lookup(self.state_code) or getattr(
             us.states, self.state_code, None
         )
-        return match.name if match else None
+        return str(match.name) if match else None
 
     def _as_i18n_dict(self) -> dict[str, str]:
         # i18naddress uses its own field names: country_area=state, street_address=combined lines
@@ -149,7 +149,7 @@ class Address(PydanticBaseModel):
 
         # format_address returns a newline-separated string; flatten to a single line
         formatted = format_address(self._as_i18n_dict())
-        return formatted.replace("\n", ", ") if formatted else None
+        return str(formatted).replace("\n", ", ") if formatted else None
 
     def validate_address(self) -> list[dict[str, Any]]:
         """

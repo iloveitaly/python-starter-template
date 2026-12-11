@@ -1,8 +1,10 @@
+from typing import Any
+
 from fastapi import APIRouter, FastAPI
 from fastapi.openapi.utils import get_openapi
 
 
-def generate_openapi_schema(app: FastAPI | APIRouter) -> dict:
+def generate_openapi_schema(app: FastAPI | APIRouter) -> dict[str, Any]:
     """
     Generate OpenAPI schema for the given FastAPI application.
 

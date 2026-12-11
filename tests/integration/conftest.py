@@ -110,8 +110,8 @@ def pytest_runtest_call(item):
     if "page" not in item.fixturenames:
         return
 
-    page: Page = item.funcargs.get("page")
-    if page is None:
+    page = item.funcargs.get("page")
+    if not isinstance(page, Page):
         return
 
     apply_playwright_timeouts(page=page, timeout_ms=LONG_INTEGRATION_TEST_TIMEOUT)
