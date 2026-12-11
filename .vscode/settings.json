@@ -43,6 +43,7 @@
   },
   // don't remove unused imports on save, this can be done later by a linting script
   "ruff.lint.ignore": ["F401"],
+  "ty.configurationFile": "./.config/lint/ty.toml",
 
   "[toml]": {
     "editor.formatOnSave": true,
@@ -147,10 +148,7 @@
   // I like bare URLs sometimes
   "markdownlint.config": {
     "MD034": false
-  },
-
-  // cursor specific config :/
-  "cursorpyright.analysis.autoImportCompletions": true
+  }
 
   // terminal profiles are really important! Make sure you configure these properly based on your zsh config:
   // https://github.com/iloveitaly/dotfiles/blob/master/.vscode/settings.json
