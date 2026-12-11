@@ -626,10 +626,10 @@ When writing Python:
 
 ### Typing
 
-* Assume the latest pyright version
+* Assume the latest ty version
 * Prefer modern typing: `list[str]` over `List[str]`, `dict[str, int]` over `Dict[str, int]`, etc.
 * Prefer to keep typing errors in place than eliminate type specificity:
-  * Do not add ignore comments such as `# type: ignore`
+  * Do not add ignore comments such as `# type: ignore` or `# ty: ignore`
   * Never add an `Any` type.
   * Do not `cast(object, ...)`
 
