@@ -9,12 +9,10 @@ dependencies = [
     "alembic>=1.19.0",
     "alembic-postgresql-enum>=1.10.0",
     "cachetools>=7.1.7",
-    "celery-once>=3.0.1",
-    "celery[redis]>=5.6.3",
     "clerk-backend-api>=6.0.1",
     "css-inline>=0.21.0",
+    "dbos>=3.7.0",
     "fastapi[standard]>=0.141.1",
-    "flower>=2.0.0",
     "funcy-pipe>=0.14.0",
     "ipython>=9.16.1",
     "itsdangerous>=2.2.0",
@@ -35,13 +33,10 @@ dependencies = [
     "typer>=0.27.1",
     "uvicorn>=0.52.1",
     "pydantic[email,timezone]",
-    "celery-types>=0.26.0",
     "furl>=2.1.4",
     "structlog-config[fastapi]",
     "textcase>=0.4.5",
     "whenever>=0.10.4",
-    "celery-healthcheck>=0.2.0",
-    "celery-redbeat>=2.4.2",
     "ipython-playground>=0.7.0",
     "stripe>=15.4.0",
     "usaddress>=0.5.16",
@@ -95,8 +90,6 @@ dev = [
     "coverage>=7.15.4",
     "ipython>=9.16.1",
     "pytest-asyncio>=1.4.0",
-    "pytest-celery[redis]>=1.3.0",
-    "pytest-celery-utils>=0.1.2",
     "pytest-github-actions-annotate-failures>=0.4.2",
     "pytest>=9.1.1",
     "ruff>=0.16.1",
@@ -131,10 +124,6 @@ dev = [
 # causes the application code to be duplicated
 [tool.uv]
 package = false
-# billiard (celery's process pool) 4.3 breaks pool children under the spawn start method set in
-# app/configuration/lang.py: the worker boots, then every task fails with
-# "not enough values to unpack (expected 3, got 0)". Eager-mode tests never see it.
-constraint-dependencies = ["billiard<4.3"]
 
 # this eliminates the need for `editable_mode = "strict"` and other config that was previously required
 [build-system]
@@ -156,7 +145,6 @@ omit = ["tests/*", "migrations/*"]
 # data_file = "tmp/test-results/.coverage"
 
 [tool.uv.sources]
-flower = { git = "https://github.com/iloveitaly/flower", rev = "custom" }
 ipdb = { git = "https://github.com/iloveitaly/ipdb", rev = "support-executables" }
 
 [tool.uv.sources.djlint]

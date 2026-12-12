@@ -20,9 +20,6 @@ export EMAIL_FROM_ADDRESS=hello@domain.com
 export BASE_URL=https://app.domain.com/
 export ALLOWED_HOST_LIST=app.domain.com,api.domain.com
 
-# number of processes to run concurrency in the celery worker pool
-export CELERY_WORKER_CONCURRENCY=5
-
 # number of uvicorn workers to run for the web server
 export WEB_CONCURRENCY=1
 

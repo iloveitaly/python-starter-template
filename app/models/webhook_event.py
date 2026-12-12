@@ -68,7 +68,7 @@ class WebhookBase(PydanticBaseModel):
             event_type=event.type,
         )
 
-        app.jobs.process_webhook.queue(event.id)
+        return app.jobs.process_webhook.queue(event.id)
 
 
 class WebhookEvent(BaseModel, TimestampsMixin, table=True):

@@ -1,5 +1,5 @@
 """
-Commands are distinct from jobs: jobs are designed to be run by celery, commands can be run my jobs or by a user.
+Commands are distinct from jobs: jobs are designed to be run by the background job system, commands can be run by jobs or by a user.
 
 Auto-imports all modules in the commands directory and subdirectories and validates that each module has a 'perform' method.
 """

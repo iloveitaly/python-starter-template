@@ -1,0 +1,25 @@
+id: py-jobs-single-workflow
+language: python
+severity: error
+message: "Only one job_workflow is allowed per job module."
+files:
+  - "app/jobs/**/*.py"
+utils:
+  is-workflow-stmt:
+    any:
+      - kind: decorated_definition
+        has:
+          kind: decorator
+          has:
+            pattern: job_workflow
+            stopBy: end
+      - kind: expression_statement
+        has:
+          pattern: job_workflow($$$)
+          stopBy: end
+rule:
+  all:
+    - matches: is-workflow-stmt
+    - follows:
+        stopBy: end
+        matches: is-workflow-stmt

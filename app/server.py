@@ -14,6 +14,7 @@ import typing as t
 
 from fastapi import FastAPI
 
+from app.configuration.jobs import jobs_lifespan
 from app.constants import BUILD_COMMIT
 from app.environments import is_productionish
 from app.routes.api import external_api_app
@@ -58,6 +59,7 @@ api_app = FastAPI(
     openapi_url=None if is_productionish() else "/openapi.json",
     default_response_class=ORJSONSortedResponse,
     responses=COMMON_ERROR_RESPONSES,
+    lifespan=jobs_lifespan,
 )
 
 # requires clerk authentication

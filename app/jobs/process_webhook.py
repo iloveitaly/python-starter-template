@@ -1,12 +1,15 @@
 from typing import Literal
 
 import httpx2
+from dbos import DBOS
 from typeid import TypeID
 from whenever import Instant
 
 from app import log
-from app.celery import BaseTaskWithRetry, celery_app
+from app.configuration.jobs import DEFAULT_JOB_QUEUE_NAME, job_workflow
 from app.constants import BUILD_COMMIT
+
+from activemodel.mixins import TypeIDField
 
 DEFAULT_WEBHOOK_TIMEOUT = 30
 
@@ -15,18 +18,11 @@ class WebhookDeliveryError(Exception):
     """Raised when a webhook delivery attempt fails."""
 
 
-@celery_app.task(base=BaseTaskWithRetry)
-def perform(event_id: TypeID[Literal["wh"]]) -> None:
+@job_workflow
+def perform(event_id: TypeID[Literal["wh"]] | TypeIDField[Literal["wh"]] | str) -> None:
     from app.models.webhook_event import WebhookEvent
 
     event = WebhookEvent.one(event_id)
-
-    # TODO this is problematic as it can flood the queues with rate limit retries since there is not delay when it's put back on the queue
-    # if not domain_limiter.hit("gohighlevel"):
-    #     # TODO we should end up hitting this limit in some way?
-    #     log.info("rate limit exceeded", domain="gohighlevel")
-    #     raise RateLimitExceeded("rate limit exceeded")
-    #     raise Reject("rate limit exceeded", requeue=True)
 
     # do not resend if it already succeeded
     if event.succeeded_at is not None:
@@ -60,7 +56,7 @@ def perform(event_id: TypeID[Literal["wh"]]) -> None:
 
         response.raise_for_status()
         event.response_payload = response.json()
-    except Exception as exception:
+    except (httpx2.HTTPError, ValueError) as exception:
         event.failed_at = Instant.now()
         event.save()
 
@@ -79,4 +75,6 @@ def perform(event_id: TypeID[Literal["wh"]]) -> None:
     )
 
 
-queue = perform.delay
+def queue(event_id: TypeID[Literal["wh"]] | TypeIDField[Literal["wh"]] | str):
+    "always use this method to queue jobs so it's easy to swap out the job system"
+    return DBOS.enqueue_workflow(DEFAULT_JOB_QUEUE_NAME, perform, event_id)

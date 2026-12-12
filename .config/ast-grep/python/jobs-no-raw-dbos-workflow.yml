@@ -1,0 +1,8 @@
+id: py-jobs-no-raw-dbos-workflow
+language: python
+severity: error
+message: "Use job_workflow from app.configuration.jobs instead of raw DBOS.workflow in job modules."
+files:
+  - "app/jobs/**/*.py"
+rule:
+  pattern: DBOS.workflow

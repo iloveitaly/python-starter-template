@@ -26,7 +26,6 @@ export MISE_ENV=dev,extras
 
 # change the default breakpoint tooling
 # export PYTHONBREAKPOINT=pdbr.set_trace
-# export PYTHONBREAKPOINT=ipdb.celery_set_trace
 # export PYTHONBREAKPOINT=pudb.set_trace
 # export PYTHONBREAKPOINT=pdb.set_trace
 # export PYTHONBREAKPOINT=ipdb.set_trace

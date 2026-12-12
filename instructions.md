@@ -421,7 +421,7 @@ Here's how the python application is organized:
 - `app/lib/` large modules not specific to this project that with some effort could be extracted into a pypi package.
 - `app/helpers` large modules that, if they weren't so tightly coupled to this project, could be extracted into their own package.
 - `app/utils` small utility functions specific to a page, domain, or just general utilities that are too small to be extracted into a dedicated package.
-- `app/__init__.py` is the entrypoint for the application which is run when _anything_ is executed (fastapi, celery, etc).
+- `app/__init__.py` is the entrypoint for the application which is run when _anything_ is executed (fastapi, jobs, etc).
   - It primarily runs `configure_*` commands for any `app.configuration.*` modules. These modules primary setup API clients, database connections, python language configuration, etc.
   - Also makes sure anything that mutates global state loads early.
 - FastAPI server and routes are specified in `app/routes/`

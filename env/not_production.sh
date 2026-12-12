@@ -8,9 +8,6 @@
 # the react router generator from py requires this to generate a full url
 export BASE_URL="https://${PYTHON_SERVER_HOST}/"
 
-# job monitoring configuration
-export FLOWER_PASSWORD=password
-
 # output directory is used by CI and justfiles
 export TMP_DIRECTORY=$ROOT_DIR/tmp
 export TEST_RESULTS_DIRECTORY=$TMP_DIRECTORY/test-results

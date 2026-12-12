@@ -3,9 +3,6 @@
     "web": {
       "max_parallel": 4,
       "quantity": 2
-    },
-    "worker": {
-      "quantity": 1
     }
   },
   "healthchecks": {
@@ -29,16 +26,6 @@
         "wait": 10,
         "delay": 10,
         "timeout": 60
-      }
-    ],
-    "worker": [
-      {
-        "type": "startup",
-        "name": "worker check",
-        "description": "Checking if the worker responds to the /health/ready endpoint",
-        "path": "/",
-        "port": 9000,
-        "attempts": 5
       }
     ]
   }

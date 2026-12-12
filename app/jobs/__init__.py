@@ -1,9 +1,9 @@
 """
 Auto-import all jobs from one entrypoint.
 
-For celery to properly pick up on all tasks they must all be imported when celery starts.
+For the job runner to pick up all tasks they must all be imported when the worker starts.
 
-It's easier for us to auto-import all of them here, so Celery just needs to import app.jobs
+It's easier for us to auto-import all of them here, so the worker just needs to import app.jobs
 """
 
 from types import ModuleType

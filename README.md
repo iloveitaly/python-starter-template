@@ -20,9 +20,9 @@ Here's a (long, sorry) video of setting up a new project with this template:
 Here's the stack:
 
 * **Development lifecycle.** Justfile + [AI LLM Prompts](https://github.com/iloveitaly/llm-ide-prompts) + Direnv + Mise + Lefthook + Localias + 1Password for local development & secret configuration
-* **Backend.** Uv + Ruff + Python + FastAPI + [ActiveModel](https://github.com/iloveitaly/activemodel) + SQLModel + SQLAlchemy + Alembic (migrations) + Celery (jobs) + [TypeId](https://github.com/akhundMurad/typeid-python) + Playwright + [Mailers](https://github.com/alex-oleshkevich/mailers) + Polyfactory.
+* **Backend.** Uv + Ruff + Python + FastAPI + [ActiveModel](https://github.com/iloveitaly/activemodel) + SQLModel + SQLAlchemy + Alembic (migrations) + [DBOS](https://docs.dbos.dev/) (jobs) + [TypeId](https://github.com/akhundMurad/typeid-python) + Playwright + [Mailers](https://github.com/alex-oleshkevich/mailers) + Polyfactory.
 * **Frontend.** Pnpm + TypeScript + React + Vite + Vitest + React Router (in SPA mode) + ShadCN + Tailwind + ESLint + Prettier + [HeyAPI](https://heyapi.dev)
-* **Services.** Postgres + Redis + [Mailpit](https://mailpit.axllent.org) + Docker Compose for running it all on dev + CI.
+* **Services.** Postgres + Redis (optional; no longer needed for jobs) + [Mailpit](https://mailpit.axllent.org) + Docker Compose for running it all on dev + CI.
 * **Observability.** Sentry + Clerk (user management) + PostHog + JSON structured logging.
 * **Build.** Docker + [nixpacks](https://nixpacks.com/docs/getting-started) for containerization
 * **CI/CD.** GitHub Actions for CI/CD
@@ -826,7 +826,21 @@ It's possible that a recent update to Mac OS wiped out the security settings and
 
 ### Python Job Queue
 
-I tried both RQ and Celery, and looked at other job queue systems, before landing on Celery.
+Background jobs and cron schedules run on [DBOS](https://docs.dbos.dev/), backed by Postgres (in a dedicated `dbos` schema).
+
+* By default, the FastAPI web process embeds DBOS via `jobs_lifespan` in `app/configuration/jobs.py` and executes queued and scheduled jobs in-process.
+* To run jobs in a dedicated worker process instead, set `DISABLED_EMBEDDED_WORKER=true` on `web` and run `python worker.py`.
+* Job modules live in `app/jobs/` and decorate `perform()` with `@job_workflow` from `app.configuration.jobs` (enforced by ast-grep rules).
+
+Previously this template used Celery (and before that RQ); the notes below are kept for historical context.
+
+DBOS seemed like the best option for a couple of reasons:
+
+1. No external coordinator container/process required (like hatchet) which makes it easy to test and operate
+2. No redis requirement (unlike celery)
+3. Commercially supported (unlike chancy, PgQueuer, and procrastinate) with a free open source core
+4. Ability to separate out from the web worker and scale horizontally
+5. Does not force you into an async execution model
 
 #### Celery
 

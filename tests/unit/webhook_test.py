@@ -5,7 +5,6 @@ around when webhooks should be fired and instead focus the testing on the core w
 
 import httpx2
 import pytest
-from celery.exceptions import Retry
 from typeid import TypeID
 from whenever import Instant
 
@@ -32,7 +31,7 @@ def test_queue_webhook_skips_when_no_endpoint(monkeypatch):
 
 
 def test_queue_webhook_enqueues_and_processes_success(
-    monkeypatch, httpx2_mock, sync_celery
+    monkeypatch, httpx2_mock, sync_jobs
 ):
     webhook_endpoint = "https://example.com/webhook"
     monkeypatch.setattr("app.models.webhook_event.WEBHOOK_ENDPOINT", webhook_endpoint)
@@ -46,7 +45,7 @@ def test_queue_webhook_enqueues_and_processes_success(
     class TestWebhook(WebhookBase):
         pass
 
-    # since sync_celery is used, the webhook will be processed eagerly
+    # sync_jobs executes DBOS workflows synchronously before queue_webhook() returns
     TestWebhook(
         type="order.created",
         id=random_fake_object_id,
@@ -72,7 +71,9 @@ def test_queue_webhook_enqueues_and_processes_success(
     assert len(httpx2_mock.get_requests()) == 1
 
 
-def test_process_webhook_skips_if_already_succeeded(monkeypatch, httpx2_mock):
+def test_process_webhook_skips_if_already_succeeded(
+    monkeypatch, httpx2_mock, dbos_runtime
+):
     webhook_endpoint = "https://example.com/webhook"
     monkeypatch.setattr("app.models.webhook_event.WEBHOOK_ENDPOINT", webhook_endpoint)
 
@@ -96,7 +97,7 @@ def test_process_webhook_skips_if_already_succeeded(monkeypatch, httpx2_mock):
 
 
 def test_process_webhook_records_json_response_payload(
-    monkeypatch, httpx2_mock, sync_celery
+    monkeypatch, httpx2_mock, dbos_runtime
 ):
     webhook_endpoint = "https://example.com/webhook"
     monkeypatch.setattr("app.models.webhook_event.WEBHOOK_ENDPOINT", webhook_endpoint)
@@ -130,9 +131,8 @@ def test_process_webhook_records_json_response_payload(
     assert len(httpx2_mock.get_requests()) == 1
 
 
-@pytest.mark.skip(reason="sync_celery causes retries to be run inline")
 def test_process_webhook_records_empty_dict_for_non_json_response(
-    monkeypatch, httpx2_mock, sync_celery
+    monkeypatch, httpx2_mock, dbos_runtime
 ):
     webhook_endpoint = "https://example.com/webhook"
     monkeypatch.setattr("app.models.webhook_event.WEBHOOK_ENDPOINT", webhook_endpoint)
@@ -151,8 +151,8 @@ def test_process_webhook_records_empty_dict_for_non_json_response(
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)
 
-    # This should cause a retry since the response isn't valid JSON
-    with pytest.raises(Retry):
+    # This should fail since the response isn't valid JSON
+    with pytest.raises(WebhookDeliveryError):
         app.jobs.process_webhook.perform(event.id)
 
     # event updated by the webhook processing
@@ -165,7 +165,7 @@ def test_process_webhook_records_empty_dict_for_non_json_response(
 
 
 def test_process_webhook_handles_empty_response_body(
-    monkeypatch, httpx2_mock, sync_celery
+    monkeypatch, httpx2_mock, dbos_runtime
 ):
     webhook_endpoint = "https://example.com/webhook"
     monkeypatch.setattr("app.models.webhook_event.WEBHOOK_ENDPOINT", webhook_endpoint)
@@ -195,7 +195,7 @@ def test_process_webhook_handles_empty_response_body(
     assert len(httpx2_mock.get_requests()) == 1
 
 
-def test_process_webhook_errors_on_invalid_host(httpx2_mock, sync_celery, monkeypatch):
+def test_process_webhook_errors_on_invalid_host(httpx2_mock, monkeypatch, dbos_runtime):
     monkeypatch.setattr(app.jobs.process_webhook, "DEFAULT_WEBHOOK_TIMEOUT", 1)
 
     webhook_endpoint = "https://nonexistent.invalid/webhook"
@@ -217,8 +217,6 @@ def test_process_webhook_errors_on_invalid_host(httpx2_mock, sync_celery, monkey
 
     event = WebhookEvent.from_webhook_data(webhook_data, webhook_endpoint)
 
-    # TODO we should really use a separate worker to test the retry stuff
-    # retries don't operate when in sync mode
     with pytest.raises(WebhookDeliveryError):
         app.jobs.process_webhook.perform(event.id)
 

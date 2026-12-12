@@ -25,6 +25,8 @@ services:
       retries: 3
 
   # port 6379
+  # NOTE: Redis is no longer required (background jobs use DBOS on Postgres), but it is kept around
+  # since it's generally useful in production (caching, rate limiting, etc.). Safe to remove if unused.
   redis:
     # NOTE you'll probably need to drop this value for your production environment which will lag edge releases
     image: redis:8

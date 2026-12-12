@@ -3,14 +3,22 @@ Loop through all Users in our DB, retrieve the associated Clerk user,
 and update the User record's email column from the Clerk data.
 """
 
+# DBOS passes a stdlib datetime as the first argument when invoking a scheduled workflow
+from datetime import datetime as StdlibDateTime
+
 from clerk_backend_api.models import ClerkBaseError
+from dbos import DBOS
 
 from app import log
-from app.celery import celery_app
 from app.configuration.clerk import clerk
+from app.configuration.jobs import DEFAULT_JOB_QUEUE_NAME, job_workflow
 
 
-def perform() -> None:
+@job_workflow
+def perform(
+    _scheduled_time: StdlibDateTime | None = None,
+    _context: object = None,
+) -> None:
     """
     Perform the syncing of User email addresses with Clerk user data.
     """
@@ -43,9 +51,6 @@ def perform() -> None:
     log.info("users synced with clerk")
 
 
-perform_celery = celery_app.task(perform)
-
-
 def queue():
     "always use this method to queue jobs so it's easy to swap out the job system"
-    perform_celery.delay()
+    return DBOS.enqueue_workflow(DEFAULT_JOB_QUEUE_NAME, perform)

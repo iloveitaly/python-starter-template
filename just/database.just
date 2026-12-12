@@ -31,7 +31,7 @@ db_down: _dev_only
 db_reset_hard: _dev_only db_down db_up db_migrate db_seed
 
 # this is a very aggressive termination SQL which terminates all DB connections and immediately drops schema
-DB_TERMINATE_AND_RESET_SCHEMA := "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = current_database() AND pid <> pg_backend_pid(); DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+DB_TERMINATE_AND_RESET_SCHEMA := "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = current_database() AND pid <> pg_backend_pid(); DROP SCHEMA public CASCADE; DROP SCHEMA IF EXISTS dbos CASCADE; CREATE SCHEMA public;"
 
 # When running postgres CLI binaries, we do so inside the container. Here's why:
 #

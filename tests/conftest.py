@@ -44,6 +44,8 @@ import stripe
 
 import pytest
 from activemodel.pytest import database_reset_transaction, database_reset_truncate
+from activemodel.session_manager import get_engine
+from dbos import DBOS
 from pytest import Config, FixtureRequest
 from whenever import SYSTEM_TZ, ZonedDateTime
 
@@ -51,7 +53,13 @@ from app.env import env, loose_env
 
 # important to ensure model metadata is added to the application
 import app.models  # noqa: F401
-from app.celery import celery_app
+from app.configuration.database import database_url
+from app.configuration.jobs import (
+    DBOS_SYSTEM_SCHEMA,
+    DEFAULT_JOB_QUEUE_NAME,
+    init_dbos,
+    job_schedules,
+)
 from app.configuration.lang import process_locale
 from app.configuration.redis import get_redis
 from app.environments import is_local_testing, is_wsl
@@ -184,33 +192,50 @@ def pytest_sessionstart(session):
     database_reset_truncate(pytest_config=session.config)
 
 
-@pytest.fixture(scope="function")
-def sync_celery():
+def _reset_dbos_database() -> None:
+    "Reset DBOS system tables using DBOS's built-in truncator after closing pooled app connections"
+
+    # DBOS.reset_system_database(truncate=True) runs pg_terminate_backend on other connections to the shared test DB,
+    # so dispose ActiveModel's pool first to avoid leaving dead sockets in the pool
+    get_engine().dispose()
+    DBOS.reset_system_database(
+        system_database_url=database_url(),
+        schema=DBOS_SYSTEM_SCHEMA,
+        truncate=True,
+    )
+
+
+@pytest.fixture
+def dbos_runtime():
+    "Start an isolated DBOS runtime with queues and schedules for job tests"
+
+    DBOS.destroy(workflow_completion_timeout_sec=0)
+    _reset_dbos_database()
+    init_dbos()
+    DBOS.register_queue(DEFAULT_JOB_QUEUE_NAME, polling_interval_sec=0.05)
+    DBOS.apply_schedules(job_schedules())
+    try:
+        yield
+    finally:
+        DBOS.destroy(workflow_completion_timeout_sec=0)
+        _reset_dbos_database()
+
+
+@pytest.fixture
+def sync_jobs(dbos_runtime, monkeypatch):
     """
-    Include this fixture and celery tasks will run synchronously instead of in the background
+    Run DBOS enqueued jobs synchronously during a test while still executing real DBOS workflows.
 
-    https://docs.celeryq.dev/en/stable/userguide/testing.html
+    Replaces `DBOS.enqueue_workflow` with `DBOS.start_workflow` + `handle.get_result()`, avoiding
+    queue polling delays so enqueued jobs are already complete when `.queue()` returns.
     """
 
-    # TODO I have to change the name of celery app... :/
-    from app.celery import celery_app
+    def _run_sync(_queue_name, func, *args, **kwargs):
+        handle = DBOS.start_workflow(func, *args, **kwargs)
+        handle.get_result()
+        return handle
 
-    # celery settings to mutate
-    settings = {
-        "task_always_eager": True,
-        "task_eager_propagates": True,
-    }
-
-    # Store original values
-    original_settings = {key: celery_app.conf.get(key) for key in settings}
-
-    # Set to sync mode
-    celery_app.conf.update(settings)
-
-    yield
-
-    # Restore original values
-    celery_app.conf.update(original_settings)
+    monkeypatch.setattr(DBOS, "enqueue_workflow", staticmethod(_run_sync))
 
 
 @pytest.fixture(scope="function", autouse=True)
@@ -218,11 +243,6 @@ def clear_redis():
     "clear the redis database completely before each test"
     get_redis().flushdb()
     yield
-
-
-@pytest.fixture
-def celery_config():
-    return celery_app.conf
 
 
 # TODO we should really throw an exception if integration and non-integration tests are mixed, this will cause DB related issues
@@ -251,12 +271,15 @@ def datatabase_reset_transaction_for_standard_tests(request):
     are not mixed, I saw very odd DB related errors when this happened.
     """
 
-    if is_integration_test(request):
-        # transaction truncation cannot be used with integration tests since the forked server does not retain the same
-        # db connection in memory and therefore the transaction rollback does not work. To get around this, we truncate the
-        # database before running any tests, although this also has the side effect of destroying any test seed data.
+    if is_integration_test(request) or "dbos_runtime" in request.fixturenames:
+        # transaction rollback cannot be used with integration tests or DBOS background threads since they use
+        # separate DB connections and cannot see uncommitted rows from the test transaction
         database_reset_truncate(pytest_config=request.config)
-        yield
+        try:
+            yield
+        finally:
+            if "dbos_runtime" in request.fixturenames:
+                database_reset_truncate(pytest_config=request.config)
         return
 
     yield from database_reset_transaction()

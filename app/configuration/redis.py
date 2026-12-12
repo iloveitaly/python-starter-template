@@ -1,3 +1,11 @@
+"""
+Redis client configuration.
+
+Redis is no longer required by the starter template now that background jobs run on DBOS (backed by Postgres).
+It is kept configured here because Redis is generally useful in production (caching, rate limiting, etc.);
+if your app does not need it, you can ask your AI to remove Redis completely.
+"""
+
 import redis
 
 from app.env import env
