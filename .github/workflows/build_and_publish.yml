@@ -46,6 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # delay dirty-page writeback so large writes stay in RAM; v0.6.0 is not tagged, so this tracks main
+      - uses: lockyer-labs/github-actions-hacks/sysctl@main
       - uses: actions/checkout@v7
         with:
           # we need the full history for gitleaks to work properly, otherwise it will just scan the latest commit which is not very useful
@@ -92,6 +94,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # delay dirty-page writeback so large writes stay in RAM; v0.6.0 is not tagged, so this tracks main
+      - uses: lockyer-labs/github-actions-hacks/sysctl@main
       - uses: actions/checkout@v7
       - uses: $/.github/actions/common-setup
         timeout-minutes: 5

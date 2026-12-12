@@ -11,6 +11,7 @@ workflows:
         - 'docker/login-action@v4'
         - 'iloveitaly/github-action-direnv-load-and-mask@master'
         - 'jdx/mise-action@v5'
+        - 'lockyer-labs/github-actions-hacks@main'
         - 'mxschmitt/action-tmate@v3'
     '.github/workflows/cleanup_artifacts.yml': []
     '.github/workflows/verify-lockfile.yml':
@@ -58,6 +59,11 @@ dependencies:
         commit: 'sha1-138657d3802327733c2c415677eb495ff96a46ca'
         owner_id: 216188
         repo_id: 738284564
+    'lockyer-labs/github-actions-hacks@main':
+        ref: 'main'
+        commit: 'sha1-d8c6ba0b4215f5e1ea7df10ac4958cfa3df7c289'
+        owner_id: 360720169
+        repo_id: 1492484709
     'mxschmitt/action-tmate@v3':
         ref: 'v3'
         commit: 'sha1-35b54afac29c97fb54faba5b513f8fbd1882f113'
