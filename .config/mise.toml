@@ -3,12 +3,12 @@
 # one place and avoids drift between local development and automation.
 #
 # version precision here is the upgrade policy for `mise upgrade --local`.
-# use `24` to allow upgrades within 24.x, `3.14` to allow upgrades within 3.14.x, and a full x.y.z pin
+# use `24` to allow upgrades within 24.x, `3.15` to allow upgrades within 3.15.x, and a full x.y.z pin
 # only when upgrades should stop until the file is edited manually.
 
 # language + package manager versions required for the web project
 uv = "latest"
-python = "3.14"
+python = "3.15"
 
 pnpm = "11"
 
