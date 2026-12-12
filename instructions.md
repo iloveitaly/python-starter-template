@@ -421,7 +421,7 @@ Here's how the python application is organized:
 - `app/lib/` large modules not specific to this project that with some effort could be extracted into a pypi package.
 - `app/helpers` large modules that, if they weren't so tightly coupled to this project, could be extracted into their own package.
 - `app/utils` small utility functions specific to a page, domain, or just general utilities that are too small to be extracted into a dedicated package.
-- `app/__init__.py` is the entrypoint for the application which is run when _anything_ is executed (fastapi, jobs, etc).
+- `app/__init__.py` is the entrypoint for the application which is run when _anything_ is executed (fastapi, celery, etc).
   - It primarily runs `configure_*` commands for any `app.configuration.*` modules. These modules primary setup API clients, database connections, python language configuration, etc.
   - Also makes sure anything that mutates global state loads early.
 - FastAPI server and routes are specified in `app/routes/`
@@ -517,6 +517,11 @@ When accessing database records:
   * Use `TheModel(...).save()` to persist a record
   * Use `TheModel.where(...).order_by(...)` to query records. `.where()` returns a SQLAlchemy select object that you can further customize the query.
   * To iterate over the records, you'll need to end your query chain with `.all()` which returns an interator: `TheModel.where(...)...all()`
+* Default to `TheModel.where(...).order_by(...).all()` over `sqlmodel.select(...)` + `get_session()`.
+  * Only drop down to `select(...)` + `get_session()` when you genuinely need a multi-column projection or join (`TheModel.select(col1, col2)` is still typed by ActiveModel as returning `TheModel`, not tuples).
+* Do not wrap fields in `sqlmodel.col()` unless Pyright requires it (e.g. column methods like `.in_()`, `.ilike()`, `.desc()` on optional fields). Prefer `TheModel.deleted_at == None` and `.order_by(TheModel.id)` directly (`ruff` allows `== None` here).
+* `SoftDeletionMixin` does not auto-filter `.where()` queries; filter explicitly with `TheModel.deleted_at == None`, and call `record.soft_delete()` to soft-delete.
+* `TimestampsMixin` fields (`created_at`, `updated_at`) are `whenever.ZonedDateTime | None`. Their default `.format_iso()` appends `[Etc/UTC]`, which external RFC 3339/W3C consumers (like XML sitemaps) reject — pass `.format_iso(tz_id_display="omit")` for standard ISO 8601.
 * Instead of repulling a record `order = HostScreeningOrder.one(order.id)` refresh it using `order.refresh()`
 
 When writing database models:
@@ -1046,7 +1051,7 @@ Here's how environment variables are managed in this application:
 - `env/not_production.sh` This contains the bulk of your system configuration. Shared across test, CI, dev, etc but not production.
 - `env/dev.local.sh` configuration overrides for non-test environments. `PYTHONBREAKPOINT`, `LOG_LEVEL`, etc. Most of your environment changes end up happening here.
 - `env/test.sh` test-only environment variables (`PYTHON_ENV=test`). This file should generally be short.
-- `env/production.{backend,frontend}.sh` for most medium-sized projects you'll have separate frontend and backend systems (even if your frontend is SPA, which I'm a fan of). These two files enable you to document the variables required to build (in the case of a SPA frontend) or run (in the case of a python backend) your system in production.
+- `env/production.{backend,frontend,sentry}.sh` for most medium-sized projects you'll have separate frontend and backend systems (even if your frontend is SPA, which I'm a fan of). These files document the variables required to build the SPA, run the python backend, and authenticate Sentry at build and deploy time. `production.sentry.sh` is not pushed to runtime containers.
 - `env/*local.*` files have a `-example` variant which is committed to version control. These document helpful environment variables for local development. Make sure these two are in sync.
 - Within `op_inject_source` for each unique 1Password UUID, add a comment with the name of the item and a link to the 1Password item. i.e. `# item "My Item"`.
 
