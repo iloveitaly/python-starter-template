@@ -87,7 +87,7 @@ services:
   # Keep this aligned with playwright in pyproject.toml so client and server versions match.
   chrome:
     # pin distro suffix (-noble) so visual snapshots stay on one Ubuntu font stack
-    image: ghcr.io/iloveitaly/playwright-loophole:v1.65.2-noble
+    image: ghcr.io/iloveitaly/playwright-loophole:v1.66.0-noble
     # chromium crashes under the default 64mb /dev/shm
     ipc: host
     shm_size: 1gb
@@ -108,7 +108,7 @@ services:
   # Isolated from `chrome` so interactive dev/MCP sessions never mutate or crash integration test runs.
   # Dormant unless the `dev` profile is active (`just docker_up --dev` or `COMPOSE_PROFILES=dev`).
   chrome-dev:
-    image: ghcr.io/iloveitaly/playwright-loophole:v1.65.2-noble
+    image: ghcr.io/iloveitaly/playwright-loophole:v1.66.0-noble
     profiles: ["dev"]
     command: ["loophole-cdp"]
     ipc: host

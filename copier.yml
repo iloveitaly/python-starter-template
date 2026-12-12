@@ -101,6 +101,7 @@ _tasks:
   - mise trust && mise install
   - just dev_generate_hosts
   - direnv allow .
+  - OP_INTEGRATION_DISABLED=1 direnv exec . just setup --skip-services
 
 # although it's annoying to have the .copier-answers.yml file in the root, it allows `copier update`
 # to work properly
