@@ -33,7 +33,8 @@ def configure_posthog():
 
 
 if is_debug_logging():
-    posthog.debug = True
+    # posthog/__init__.py uses a PEP 484 type comment (`debug = False  # type: bool`) that ty ignores, inferring Literal[False]
+    posthog.debug = True  # ty: ignore[invalid-assignment]
 
 # A/B test
 # variant = posthog.get_feature_flag("experiment-feature-flag-key", "user_distinct_id")

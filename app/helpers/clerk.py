@@ -23,7 +23,7 @@ def safely_execute_clerk[**P, R](func: Callable[P, R]) -> Callable[P, R | None]:
         try:
             return func(*args, **kwargs)
         except ClerkBaseError, httpx.RequestError:
-            log.exception("clerk call failed", function=func.__name__)
+            log.exception("clerk call failed", function=wrapper.__name__)
             return None
 
     return wrapper

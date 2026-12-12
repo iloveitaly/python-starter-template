@@ -95,12 +95,9 @@ def configure_python():
             existing_method=multiprocessing.get_start_method(),
         )
 
-    if (
-        is_production()
-        and loose_env.str("PYTHONBREAKPOINT") is None
-        and sys.breakpointhook
-    ):
-        sys.breakpointhook = None
+    if is_production() and loose_env.str("PYTHONBREAKPOINT") is None:
+        # typeshed declares sys.breakpointhook as a def rather than a nullable Callable
+        sys.breakpointhook = None  # ty: ignore[invalid-assignment]
         log.info("disabling python breakpoints in production environment")
 
 

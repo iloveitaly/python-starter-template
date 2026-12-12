@@ -1,5 +1,6 @@
 import asyncio
 from multiprocessing import current_process
+from typing import override
 
 import celery_healthcheck
 import whenever
@@ -17,18 +18,19 @@ from .configuration.redis import redis_url
 from .configuration.sentry import configure_sentry
 
 # https://github.com/sbdchd/celery-types
-Task.__class_getitem__ = classmethod(lambda cls, *args, **kwargs: cls)  # type: ignore[attr-defined]
+Task.__class_getitem__ = classmethod(lambda cls, *args, **kwargs: cls)  # ty: ignore[missing-attribute]
 
 register_celery_typeid_encoder()
 
 
-class DBSessionTask(Task):
+class DBSessionTask(Task[..., object]):
     """
     Base task class that ensures a database session is available to the task.
     """
 
     abstract = True
 
+    @override
     def __call__(self, *args, **kwargs):
         with global_session():
             return super().__call__(*args, **kwargs)
@@ -41,6 +43,7 @@ class QueueOnceWithDBSessionTask(QueueOnce):
 
     abstract = True
 
+    @override
     def __call__(self, *args, **kwargs):
         with global_session():
             return super().__call__(*args, **kwargs)
@@ -79,13 +82,15 @@ class BaseTaskWithRetry(DBSessionTask):
 
 # TODO not currently used, would be better to have a pool for async execution. Need to consider a better approach here
 #      and see what community options have been built.
-class AsyncTask(Task):
+class AsyncTask(Task[..., object]):
     abstract = True
 
+    @override
     def __call__(self, *args, **kwargs):
         loop = asyncio.get_event_loop()
         return loop.run_until_complete(self.run(*args, **kwargs))
 
+    @override
     async def run(self, *args, **kwargs):
         raise NotImplementedError
 
@@ -94,8 +99,8 @@ celery_app = Celery(
     # TODO why `tasks`? is there something better to use here?
     "tasks",
     broker=redis_url(),
-    result_backend=redis_url(),  # type: ignore
-    redbeat_redis_url=redis_url(),  # type: ignore
+    result_backend=redis_url(),
+    redbeat_redis_url=redis_url(),
     task_cls=BaseTaskWithRetry,
 )
 

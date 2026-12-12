@@ -1,4 +1,5 @@
 from cachetools import LRUCache, cached
+from clerk_backend_api import User as ClerkUser
 
 from app.factories.constants import (
     CLERK_DEV_ADMIN_EMAIL,
@@ -16,7 +17,7 @@ clerk_cache_instance = LRUCache(maxsize=128)
 
 
 @cached(cache=clerk_cache_instance)
-def _get_or_create_clerk_user(email: str):
+def _get_or_create_clerk_user(email: str) -> ClerkUser:
     return get_or_create_clerk_user(email, password=CLERK_DEV_USER_PASSWORD)
 
 

@@ -4,7 +4,7 @@ Admin-only routes:
 - login_as / user impersonation, similar to https://clerk.com/docs/users/user-impersonation but without a $100/month sub
 """
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Path, Request
 from pydantic import BaseModel as BasePydanticModel
@@ -41,7 +41,7 @@ class UserSwitchData(BasePydanticModel):
     model_config = ConfigDict(from_attributes=True)
 
     clerk_id: str
-    id: TypeID
+    id: TypeID[Literal["usr"]]
     email: str | None
 
 
@@ -60,13 +60,13 @@ def user_list(request: Request) -> UserListResponse:
         login_as_user = User.get(clerk_id=login_as_clerk_id)
 
     return UserListResponse(
-        current_user=login_as_user,  # type: ignore
+        current_user=login_as_user,
         users=list(
             User.select(User.clerk_id, User.email, User.id)
             .where(User.role != UserRole.admin)
             .order_by(User.id)
             .all()
-        ),  # type: ignore
+        ),
     )
 
 
@@ -83,5 +83,5 @@ def login_as_user(request: Request, user_id: Annotated[str, Path()]):
 
     log.info("login_as_user", login_as_user=login_as_user)
 
-    request.session[SESSION_KEY_LOGIN_AS_USER] = login_as_user.clerk_id  # type: ignore
+    request.session[SESSION_KEY_LOGIN_AS_USER] = login_as_user.clerk_id
     return
