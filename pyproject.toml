@@ -2,7 +2,7 @@
 name = "python-starter-template"
 version = "0.1.0"
 description = ""
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
     "activemodel>=0.26.0",
     "aiosmtplib>=5.1.2",
@@ -31,7 +31,7 @@ dependencies = [
     "sqlmodel>=0.0.39",
     "starlette-context>=0.5.1",
     "structlog>=26.1.0",
-    "typeid-python[cli]>=0.3.10",
+    "typeid-python[cli]>=0.3.11",
     "typer>=0.27.1",
     "uvicorn>=0.52.1",
     "pydantic[email,timezone]",
