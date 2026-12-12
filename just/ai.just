@@ -8,8 +8,8 @@ ai_setup:
     mcp-add \
       --name chrome-devtools \
       --type stdio \
-      --command "pnpx chrome-devtools-mcp@latest" \
-      --scope global \
+      --command "pnpx chrome-devtools-mcp@latest --browserUrl ${CHROME_DEV_CDP_URL}" \
+      --scope project \
       --clients {{ AI_BROWSER_CLIENTS }}
 
     mcp-add \
