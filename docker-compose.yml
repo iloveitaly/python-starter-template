@@ -74,6 +74,13 @@ services:
       timeout: 5s
       retries: 5
 
+  # Zip code lookup API — resolves US zip codes to lat/lng + IANA timezone
+  # https://github.com/iloveitaly/zip-code-database
+  # port 8000
+  zipcodes:
+    image: ghcr.io/iloveitaly/zip-code-database:latest
+    restart: unless-stopped
+
   # Playwright Chromium shared by macOS, Linux, and CI.
   # Localias inside the container provides HTTPS and trusts its generated CA.
   # Chisel accepts host-initiated reverse tunnels onto container 127.0.0.1 so host firewalls don't block traffic.
@@ -92,6 +99,28 @@ services:
     healthcheck:
       # TCP open is enough; :3000 is Playwright websocket and :3001 is chisel reverse-tunnel server
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/3000 && exec 4<>/dev/tcp/127.0.0.1/3001'"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # Persistent headless Chromium + CDP + localias for `just dev --no-localias` and `chrome-devtools-mcp`.
+  # Isolated from `chrome` so interactive dev/MCP sessions never mutate or crash integration test runs.
+  # Dormant unless the `dev` profile is active (`just docker_up --dev` or `COMPOSE_PROFILES=dev`).
+  chrome-dev:
+    image: ghcr.io/iloveitaly/playwright-loophole:v1.65.2-noble
+    profiles: ["dev"]
+    command: ["loophole-cdp"]
+    ipc: host
+    shm_size: 1gb
+    environment:
+      TZ: ${TZ:?TZ is unset, env/all.sh exports it}
+      LOOPHOLE_MAP: |
+        "127.0.0.1:${JAVASCRIPT_SERVER_PORT:?}": ${JAVASCRIPT_SERVER_HOST:?}
+        "127.0.0.1:${PYTHON_SERVER_PORT:?}": ${PYTHON_SERVER_HOST:?}
+    healthcheck:
+      # :9222 is the CDP reverse proxy and :3001 is the chisel reverse-tunnel server
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9222 && exec 4<>/dev/tcp/127.0.0.1/3001'"]
       interval: 2s
       timeout: 5s
       retries: 30

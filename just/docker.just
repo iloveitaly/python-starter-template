@@ -5,18 +5,19 @@
 [script]
 [arg("fast", long, help="skip waiting for healthy containers, useful for CI runs", flag)]
 [arg("latest", long, help="pull latest images and recreate services", flag)]
-docker_up fast latest: _not_production
+[arg("dev", long, help="include dev-profile containers such as chrome-dev", flag)]
+docker_up fast latest dev: _not_production
 	# if images have already been pulled, this ensures the latest versions are pulled so they match with
 	# CI or other environments that are pulling fresh versions of the images
-	if {{ if bool(latest) { "true" } else { "false" } }}; then
-		docker compose pull
+	if {{ latest || "false" }}; then
+		docker compose {{ if dev { "--profile dev" } }} pull
 	fi
 
 	# force a restart to pick up the latest pulled images
-	if {{ if bool(latest) { "true" } else { "false" } }}; then
-		docker compose up -d --force-recreate {{ if bool(fast) { "" } else { "--wait" } }}
+	if {{ latest || "false" }}; then
+		docker compose {{ if dev { "--profile dev" } }} up -d --force-recreate {{ if !fast { "--wait" } }}
 	else
-		docker compose up -d {{ if bool(fast) { "" } else { "--wait" } }}
+		docker compose {{ if dev { "--profile dev" } }} up -d {{ if !fast { "--wait" } }}
 	fi
 
 	# using host names enables us to (a) avoid exposing ports to the host machine and (b) have dns names for each service
@@ -26,7 +27,7 @@ docker_up fast latest: _not_production
 	# this works well on Linux, but not on WSL — default WSL config does not assign each container a unique address.
 	just _docker_hosts_sync
 
-	if {{ if bool(latest) { "true" } else { "false" } }}; then
+	if {{ latest || "false" }}; then
 		just db_migrate
 		just py_cli write-versions
 		git add .service-versions
@@ -41,7 +42,7 @@ _docker_hosts_sync:
 
 # stop all containers and remove the images
 docker_down: db_down
-	docker compose down
+	docker compose --profile '*' down
 
 # open redis database in the default macos GUI
 redis_open: _dev_only

@@ -83,7 +83,7 @@ clean: js_clean py_clean build_clean
 nuke: clean
 		rm -f {{GENERATED_HOST_ENV_PATH}} || true
 		localias -c {{GLOBAL_LOCALIAS_CONFIG_PATH}} stop || true
-		docker compose down --volumes --remove-orphans || true
+		docker compose --profile '*' down --volumes --remove-orphans || true
 
 		@local_files=$({ fd --no-ignore-vcs --type f --exclude '*-example*' local env .config || true; [ -f USER.md ] && echo USER.md || true; } | sort) && \
 		[ -z "$local_files" ] || printf '\n{{YELLOW}}Note: the following local config files were preserved (not deleted):{{NORMAL}}\n%s\n' "$local_files"

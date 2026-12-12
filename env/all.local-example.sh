@@ -14,7 +14,9 @@
 # export REDIS_HOST=localhost
 # export SMTP_HOST=localhost
 # export GEOIP_HOST=localhost
+# export ZIPS_HOST=localhost
 # export CHROME_HOST=chrome.internal
+# export CHROME_DEV_HOST=chrome-dev.internal
 
 # azure does not allow for subscriptions to be set via an ENV var:
 # https://stackoverflow.com/questions/38475104/azure-cli-how-to-change-subscription-default

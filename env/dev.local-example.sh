@@ -81,6 +81,9 @@ export PY_COLORS=1
 # debugging a nixpacks/docker issue and want to consume the raw logs?
 # export BUILDKIT_PROGRESS=plain
 
+# start the `chrome-dev` compose service automatically on `just docker_up` (for `just dev --no-localias` and `chrome-devtools-mcp`)
+# export COMPOSE_PROFILES=dev
+
 export LOG_LEVEL=info
 export VITE_LOG_LEVEL=info
 

@@ -42,7 +42,9 @@ REDIS_HOST="${REDIS_HOST:-redis.${SERVICES_HOST}}"
 DATABASE_HOST="${DATABASE_HOST:-postgres.${SERVICES_HOST}}"
 SMTP_HOST="${SMTP_HOST:-mailpit.${SERVICES_HOST}}"
 GEOIP_HOST="${GEOIP_HOST:-geoip.${SERVICES_HOST}}"
+ZIPS_HOST="${ZIPS_HOST:-zipcodes.${SERVICES_HOST}}"
 CHROME_HOST="${CHROME_HOST:-chrome.${SERVICES_HOST}}"
+CHROME_DEV_HOST="${CHROME_DEV_HOST:-chrome-dev.${SERVICES_HOST}}"
 
 # names are important here: pg_isready and docker configuration requires these
 # if you are not using docker for local postgres and redis, you can change these
@@ -55,11 +57,16 @@ export DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${DATABAS
 export SMTP_URL=smtp://${SMTP_HOST}:1025
 # GeoIP API listens on port 8080 in the container
 export GEOIP_BASE_URL=http://${GEOIP_HOST}:8080/
+# Zip code lookup API listens on port 8000 in the container
+export ZIPS_BASE_URL=http://${ZIPS_HOST}:8000/
 # integration tests attach to compose chromium so macos, linux, and CI paint the same pixels
 # pytest --headed, or PWDEBUG=1, launches a headful browser on the host for interactive debugging
 export PLAYWRIGHT_CHROME_WS_ENDPOINT=ws://${CHROME_HOST}:3000/
 # reverse tunnel endpoint inside playwright-loophole so the container reaches host 127.0.0.1 without firewall rules
 export PLAYWRIGHT_CHROME_TUNNEL_ENDPOINT=http://${CHROME_HOST}:3001
+# dedicated dev chromium (`chrome-dev` compose profile) for `just dev --no-localias` and `chrome-devtools-mcp`
+export CHROME_DEV_TUNNEL_ENDPOINT=http://${CHROME_DEV_HOST}:3001
+export CHROME_DEV_CDP_URL=http://${CHROME_DEV_HOST}:9222
 
 #######################
 # Secrets
