@@ -1,15 +1,15 @@
-from dbos import DBOS
-from flexmock import flexmock
 import pytest
 import sentry_sdk
 import structlog.contextvars
+from dbos import DBOS
+from flexmock import flexmock
 from whenever import ZonedDateTime
 
-from app import log
 import app.commands.generate_sitemap
 import app.jobs.generate_sitemap
 import app.jobs.prune_dbos_workflows
 import app.jobs.sync
+from app import log
 from app.jobs.prune_dbos_workflows import prune_workflows_before
 
 
@@ -91,9 +91,9 @@ def test_job_workflow_clears_structlog_contextvars(dbos_runtime):
         observed_during_job.update(structlog.contextvars.get_contextvars())
         log.local(leaked_from_job="yes")
 
-    flexmock(app.commands.generate_sitemap).should_receive("perform").once().replace_with(
-        fake_perform
-    )
+    flexmock(app.commands.generate_sitemap).should_receive(
+        "perform"
+    ).once().replace_with(fake_perform)
 
     log.local(stale_before_job="yes")
     app.jobs.generate_sitemap.perform()

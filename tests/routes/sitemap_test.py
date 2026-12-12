@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-import app.commands.generate_sitemap as generate_sitemap
+from app.commands import generate_sitemap
 from app.constants import BASE_URL
 from app.routes import static
 

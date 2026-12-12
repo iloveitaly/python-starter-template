@@ -37,6 +37,8 @@ exclude = [
     # migrations are autogen'd
     "migrations/versions",
     "migrations/seed.py",
+    # generated route/sitemap helpers are autogen'd by external CLI tools
+    "app/generated",
     "playground.py",
     # don't make playing less fun and force types
     "playground",

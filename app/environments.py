@@ -156,8 +156,8 @@ def application_name() -> str:
 
     for env_var in APPLICATION_NAME_ENV_VARS:
         value = loose_env.str(env_var)
-        if value and value.strip():
-            return value.strip()
+        if value and (stripped := str(value).strip()):
+            return stripped
 
     return DEFAULT_APPLICATION_NAME
 

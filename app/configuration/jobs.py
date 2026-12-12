@@ -182,7 +182,7 @@ def job_workflow[**P, R](perform_fn: Callable[P, R]) -> Callable[P, R]:
                         job=job_name,
                         workflow_id=workflow_id,
                         status=status,
-                        duration=duration,
+                        duration=duration.strip(),
                     )
                 )
             )
