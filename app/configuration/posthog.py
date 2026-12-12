@@ -11,9 +11,12 @@ def posthog_error_handler(error, batch):
     log.warning("posthog error", error=error, batch=batch)
 
 
+POSTHOG_SECRET_KEY = env.str("POSTHOG_SECRET_KEY")
+POSTHOG_HOST = env.str("POSTHOG_HOST", "https://us.i.posthog.com")
+
 posthog_client = posthog.Posthog(
-    project_api_key=env.str("POSTHOG_SECRET_KEY"),
-    host=env.str("POSTHOG_HOST", "https://us.i.posthog.com"),
+    project_api_key=POSTHOG_SECRET_KEY,
+    host=POSTHOG_HOST,
     # don't use Sentry *and* posthog for error tracking!
     enable_exception_autocapture=False,
     # there is no builtin fastapi integration for exceptions!

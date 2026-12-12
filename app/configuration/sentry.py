@@ -1,8 +1,11 @@
+import logging
 import re
 from typing import override
 
 import sentry_sdk
 import sentry_sdk.integrations
+from sentry_sdk.integrations.logging import LoggingIntegration
+from sentry_sdk.integrations.otlp import OTLPIntegration
 from sentry_sdk.transport import Transport
 
 from app.constants import BUILD_COMMIT
@@ -47,6 +50,20 @@ def configure_sentry(integrations=None):
 
     if integrations is None:
         integrations = []
+    else:
+        integrations = list(integrations)
+
+    # capture stdlib INFO+ logs as breadcrumbs and ERROR+ logs (including DBOS runtime internals) as Sentry issues
+    integrations.append(
+        LoggingIntegration(
+            level=None,
+            breadcrumb_level=logging.INFO,
+            event_level=logging.ERROR,
+        )
+    )
+
+    # link OTel trace context to Sentry errors across all environments; span exporters are configured in app/configuration/otlp.py
+    integrations.append(OTLPIntegration(setup_otlp_traces_exporter=False))
 
     from app import log
 

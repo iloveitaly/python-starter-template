@@ -1,3 +1,4 @@
+import functools
 import logging
 import platform
 import sys
@@ -129,6 +130,36 @@ def is_alembic_migration():
     """
 
     return env.bool("ALEMBIC_MIGRATION", False)
+
+
+DEFAULT_APPLICATION_NAME = "python-app"
+
+# checked in priority order: standard OpenTelemetry override first, then platform-injected service/app names
+# note: Dokku does not inject an app name into runtime containers by default (only DYNO), so set OTEL_SERVICE_NAME on Dokku if needed
+APPLICATION_NAME_ENV_VARS = (
+    # official OpenTelemetry SDK standard (https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/)
+    "OTEL_SERVICE_NAME",
+    "RAILWAY_SERVICE_NAME",
+    "RAILWAY_PROJECT_NAME",
+    "DOKKU_APP_NAME",
+    "FLY_APP_NAME",
+    "RENDER_SERVICE_NAME",
+    "HEROKU_APP_NAME",
+)
+
+
+@functools.cache
+def application_name() -> str:
+    """
+    Infer the service/application name from standard hosting platform env vars, falling back to a generic name.
+    """
+
+    for env_var in APPLICATION_NAME_ENV_VARS:
+        value = loose_env.str(env_var)
+        if value and value.strip():
+            return value.strip()
+
+    return DEFAULT_APPLICATION_NAME
 
 
 def is_wsl():

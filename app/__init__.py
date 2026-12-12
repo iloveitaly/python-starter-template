@@ -20,6 +20,7 @@ from .configuration.database import configure_database, run_migrations
 from .configuration.debugging import configure_debugging
 from .configuration.emailer import configure_mailer
 from .configuration.lang import configure_python
+from .configuration.otlp import configure_otlp
 from .configuration.patches import configure_patches
 from .configuration.posthog import configure_posthog
 from .configuration.sentry import configure_sentry
@@ -64,6 +65,7 @@ def setup():
     check_service_versions()
     configure_patches()
     configure_posthog()
+    configure_otlp()
 
     log.info(
         "application setup",

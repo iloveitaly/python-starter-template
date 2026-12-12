@@ -3,7 +3,10 @@ from environs import EnvError
 from environs.exceptions import EnvValidationError
 
 from app.environments import (
+    APPLICATION_NAME_ENV_VARS,
+    DEFAULT_APPLICATION_NAME,
     PythonEnvironment,
+    application_name,
     assert_environment,
     is_development,
     is_preview,
@@ -113,3 +116,21 @@ def test_environment_predicates(
     assert is_staging() is staging
     assert is_preview() is preview
     assert is_productionish() is productionish
+
+
+def test_application_name_respects_priority_and_fallback(monkeypatch):
+    for env_var in APPLICATION_NAME_ENV_VARS:
+        monkeypatch.delenv(env_var, raising=False)
+
+    application_name.cache_clear()
+    assert application_name() == DEFAULT_APPLICATION_NAME
+
+    monkeypatch.setenv("DOKKU_APP_NAME", "my-dokku-app")
+    application_name.cache_clear()
+    assert application_name() == "my-dokku-app"
+
+    monkeypatch.setenv("OTEL_SERVICE_NAME", "my-otel-service")
+    application_name.cache_clear()
+    assert application_name() == "my-otel-service"
+
+    application_name.cache_clear()
