@@ -480,6 +480,53 @@ checksum = "sha256:da15cca479447d5466569b91a679e9fe2cdb97b2be5a3c09c912ebe75ce0d
 url = "https://github.com/peterldowns/localias/releases/download/v3.0.0%2Bcommit.43c3619/localias-darwin-amd64"
 url_api = "https://api.github.com/repos/peterldowns/localias/releases/assets/313804897"
 
+[[tools."github:qltysh/qlty"]]
+version = "0.674.0"
+backend = "github:qltysh/qlty"
+specifiers = ["latest"]
+
+[tools."github:qltysh/qlty"."platforms.linux-arm64"]
+checksum = "sha256:fd7e186fa999612fc925592089d43115097b445c4dbea7cd41b7a4df0dbb71d1"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250858"
+provenance = "github-attestations"
+
+[tools."github:qltysh/qlty"."platforms.linux-arm64-musl"]
+checksum = "sha256:2a3709738a1dd3db222c967c55598deb376d0196168601c404e27d07f3aba229"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-aarch64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250890"
+provenance = "github-attestations"
+
+[tools."github:qltysh/qlty"."platforms.linux-x64"]
+checksum = "sha256:dab85546a700ed5e7529ac9e1e87e4dde11c1f92cb8d3b7c7c16585dc69b9664"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250937"
+provenance = "github-attestations"
+
+[tools."github:qltysh/qlty"."platforms.linux-x64-musl"]
+checksum = "sha256:2b4b7f2347777e177b0792334a1731323e8c56314b55d5381218668a45ba48c6"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250942"
+provenance = "github-attestations"
+
+[tools."github:qltysh/qlty"."platforms.macos-arm64"]
+checksum = "sha256:c74250b3c9bcff0fcfe7b3a4197064d4d0991082e122de41659bdd240095c9b0"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250869"
+provenance = "github-attestations"
+
+[tools."github:qltysh/qlty"."platforms.macos-x64"]
+checksum = "sha256:65e0cddda1860688d689a80755ae628c176a3d925c5e53f8062175e97fecbdb3"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250903"
+provenance = "github-attestations"
+
+[tools."github:qltysh/qlty"."platforms.windows-x64"]
+checksum = "sha256:236296bfff917ecca76068d360f3b47d235a9c2834ccd5697128b0f4d23aab70"
+url = "https://github.com/qltysh/qlty/releases/download/v0.674.0/qlty-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/qltysh/qlty/releases/assets/788250926"
+provenance = "github-attestations"
+
 [[tools."github:railwayapp/railpack"]]
 version = "0.44.0"
 backend = "github:railwayapp/railpack"

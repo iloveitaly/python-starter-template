@@ -166,7 +166,7 @@ def login_as_dev_user(page: Page) -> User:
         else:
             otp_input.wait_for(state="visible")
         otp_visible = True
-    except PlaywrightTimeoutError, PlaywrightError:
+    except (PlaywrightTimeoutError, PlaywrightError):
         # OTP step is optional depending on clerk configuration
         log.debug("clerk OTP step skipped or timed out")
 
