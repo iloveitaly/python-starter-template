@@ -7,11 +7,11 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-11-05T02:13:20.655359493Z"
+exclude-newer = "2026-11-30T09:07:29.67025628Z"
 
 [[package]]
 name = "jc"
-version = "1.26.2"
+version = "1.26.3"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "pygments", version = "2.19.2", source = { registry = "https://pypi.org/simple/" }, marker = "python_full_version < '3.9'" },
@@ -21,9 +21,9 @@ dependencies = [
     { name = "xmltodict", version = "0.15.0", source = { registry = "https://pypi.org/simple/" }, marker = "python_full_version < '3.9'" },
     { name = "xmltodict", version = "1.0.4", source = { registry = "https://pypi.org/simple/" }, marker = "python_full_version >= '3.9'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d6/6b/001e082ba68c5ba0a604a6664afb66a1302539da0fdb7862f5d7a9ff0902/jc-1.26.2.tar.gz", hash = "sha256:6e57c302ce55d5862c1f7be1c2ba2baa630bea1ba690f6bb82a8c7e734b70fc1", size = 814727, upload-time = "2026-10-29T21:58:29.483Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/df/91be8b7fd6b3aa4d178680b7863e6562d544f93c30395db4212901fd0472/jc-1.26.3.tar.gz", hash = "sha256:19fcfa9c3d7ad4261bf9dd4accb4a1038c82902efe2463723fd2a3f163ce1ae9", size = 831073, upload-time = "2026-11-29T01:47:58.181Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0f/5a/ee625e6fb827519a9b3cc1abe571958806d67a3bfb425d5eabb4c2d1064d/jc-1.26.2-py3-none-any.whl", hash = "sha256:3250b83b55435e3f272238b2d1063eacda1458df6c90daccff459800171bfc40", size = 810742, upload-time = "2026-10-29T21:58:27.118Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/f3/dcc0edd446227357eb06f2abbd86e316389a374b52de7cf46bdc40147330/jc-1.26.3-py3-none-any.whl", hash = "sha256:0ac2a6a7130dd40635bd328756169803f269941dfc96b241113ba91553626908", size = 828779, upload-time = "2026-11-29T01:47:55.763Z" },
 ]
 
 [[package]]
@@ -35,7 +35,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "jc", specifier = "==1.26.2" }]
+requires-dist = [{ name = "jc", specifier = "==1.26.3" }]
 
 [[package]]
 name = "pygments"

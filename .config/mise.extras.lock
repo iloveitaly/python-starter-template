@@ -94,7 +94,6 @@ url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/78565359
 
 [tools."github:terror/just-lsp"."platforms.linux-x64"]
 checksum = "sha256:b751b9c86f11cb37949e600ff5ec69b7e995b61499c5002259ed58b6ab6e386d"
-checksum_source = "mise-versions"
 url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-x86_64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785652837"
 
@@ -182,10 +181,10 @@ specifiers = ["latest"]
 uv = { path = "mise/locks/mise.extras/pypi-aiautocommit/0.32.0", digest = "sha256:ddb9528d45063a99f07c2061f15634478face3eb020cde652821a6c8d1f5c40d" }
 
 [[tools."pypi:jc"]]
-version = "1.26.2"
+version = "1.26.3"
 backend = "pypi:jc"
 specifiers = ["latest"]
-uv = { path = "mise/locks/mise.extras/pypi-jc/1.26.2", digest = "sha256:189d36e6a12a573305bb3ed9d3dd9c320642caa654e35fa59e2c41337421030e" }
+uv = { path = "mise/locks/mise.extras/pypi-jc/1.26.3", digest = "sha256:ee64c8265d244760a5992e89e16c74bf713c057c37f61b011ea8ef24512257c6" }
 
 [[tools."pypi:llm-ide-rules"]]
 version = "1.0.0"
