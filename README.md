@@ -210,7 +210,7 @@ Some things to watch out for:
 ### Linux Setup
 
 * Mise does not install `op` in the permission group that is required for it to connect to 1Password Desktop and the help documentation does not debug this for you.
-* On Linux, `localias` cannot bind ports 80/443 as a normal user (privileged ports need `CAP_NET_BIND_SERVICE`); grant it with `sudo setcap 'cap_net_bind_service=+ep' "$(readlink -f "$(which localias)")"` (re-run after mise upgrades).
+* On Linux, `localias` cannot bind ports 80/443 as a normal user (privileged ports need `CAP_NET_BIND_SERVICE`); grant it with `sudo setcap 'cap_net_bind_service=+ep' "$(mise which localias)"` (re-run after mise upgrades).
 * On Linux and CI, `just docker_up` runs [`docker-hosts`](https://github.com/iloveitaly/docker-hosts) (mise-managed) to add `*.internal` container hostnames to `/etc/hosts` (similar to OrbStack's `.orb.local` on macOS, using `<service>.<project>.internal` via `env/not_production.sh`); this needs sudo and does not work well on default WSL (containers lack unique IPs).
 
 ### WSL Setup
@@ -221,27 +221,19 @@ WSL Debian/Ubuntu doesn't include some tools by default. Make sure yours has the
 
 ```bash
   sudo apt update
-  sudo apt install -y curl zsh lsof
+  sudo apt install -y curl zsh lsof libcap2-bin
 ```
 
-<!-- TODO: try to make localias install with mise !-->
-For localias you will have to download a GitHub binary
+`localias` is now installed via `mise` (in `.config/mise.dev.toml`). After `just setup` generates `env/dev.local.sh` and `direnv` loads it, run `mise install` again, follow [Linux Setup](#linux-setup) to grant it permission to bind ports 80/443, and trust its root certificate:
 
-```
-  curl https://github.com/peterldowns/localias/releases/download/v3.0.0%2Bcommit.43c3619/localias-linux-amd64
-  chmod +x localias-linux-amd64
-  sudo mv localias-linux-amd64 /usr/local/bin/localias
+```bash
+  mise install
 
   # verify
   localias --version
 
   # make certs trusted
   localias debug cert --install
-```
-
-Mise installation
-```
-curl https://mise.run/bash | sh
 ```
 
 #### Docker
