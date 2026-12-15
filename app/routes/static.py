@@ -211,10 +211,11 @@ def mount_public_directory(app: FastAPI):
         # react-router puts prerendered HTML routes into the `index.html` in directory name of the route requested
         # https://reactrouter.com/how-to/pre-rendering
         prerender_path = fp / "index.html"
-        if prerender_path.exists():
+        if prerender_path.is_file():
             return FileResponse(prerender_path, headers=HTML_NOCACHE_HEADERS.copy())
 
-        if not fp.exists():
+        # non-existent paths and existing directories without index.html (e.g. /.well-known/, /images/) fall back to the SPA shell
+        if not fp.is_file():
             return FileResponse(
                 public_path / "index.html",
                 headers=HTML_NOCACHE_HEADERS.copy(),
