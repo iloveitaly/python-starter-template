@@ -16,6 +16,9 @@ from app.environments import is_production, python_environment
 # SinkholeTransport (never used for network I/O).
 SENTRY_DSN = env.str("SENTRY_DSN") if is_production() else "https://public@localhost/1"
 
+# sentry-sdk >= 2.61 removed the default limit (https://github.com/getsentry/sentry-python/pull/6290), letting large local reprs like FastAPI's _IncludedRouter trigger too_large:event drops
+SENTRY_MAX_VALUE_LENGTH = 4_096
+
 
 class SinkholeTransport(Transport):
     """
@@ -78,6 +81,7 @@ def configure_sentry(integrations=None):
         traces_sample_rate=0.1,
         profile_lifecycle="trace",
         profile_session_sample_rate=0.1,
+        max_value_length=SENTRY_MAX_VALUE_LENGTH,
         # posthog integration is not a standard integration included with Sentry
         # https://docs.sentry.io/platforms/python/integrations/
         integrations=integrations,
