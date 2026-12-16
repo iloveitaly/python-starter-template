@@ -93,7 +93,7 @@ def _activate_completed_clerk_sign_in(page: Page) -> bool:
     `cl-loading` after `attempt_second_factor` returns `status=complete`.
     """
 
-    return page.evaluate(
+    activated = page.evaluate(
         """async () => {
             const clerk = window.Clerk
             const sessionId = clerk?.client?.signIn?.createdSessionId
@@ -105,6 +105,9 @@ def _activate_completed_clerk_sign_in(page: Page) -> bool:
             return true
         }"""
     )
+    assert isinstance(activated, bool)
+
+    return activated
 
 
 def submit_clerk_otp(page: Page) -> None:
