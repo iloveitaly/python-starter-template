@@ -32,6 +32,8 @@ import httpx
 from clerk_backend_api import Clerk
 from clerk_backend_api.models.clerkbaseerror import ClerkBaseError
 from playwright.sync_api import APIResponse, BrowserContext, Page, Request, Route
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from whenever import Instant
 
 from tests.utils import base64_decode
@@ -83,6 +85,31 @@ def clerk_test_email() -> str:
     return f"test-{Instant.now().timestamp()}+clerk_test@example.com"
 
 
+def _activate_completed_clerk_sign_in(page: Page) -> bool:
+    """
+    Finish a sign-in whose factor attempt already created a session.
+
+    Clerk can leave the email-code card mounted with Continue stuck in
+    `cl-loading` after `attempt_second_factor` returns `status=complete`.
+    """
+
+    activated = page.evaluate(
+        """async () => {
+            const clerk = window.Clerk
+            const sessionId = clerk?.client?.signIn?.createdSessionId
+            if (!sessionId || typeof clerk.setActive !== "function") {
+                return false
+            }
+
+            await clerk.setActive({ session: sessionId })
+            return true
+        }"""
+    )
+    assert isinstance(activated, bool)
+
+    return activated
+
+
 def submit_clerk_otp(page: Page) -> None:
     "fill the Clerk OTP input with the test code and wait for Clerk to submit it"
 
@@ -93,7 +120,13 @@ def submit_clerk_otp(page: Page) -> None:
         delay=CLERK_OTP_INPUT_DELAY_MS,
     )
     # when the verification code is filled, the button will automatically be clicked
-    otp_input.wait_for(state="detached")
+    try:
+        otp_input.wait_for(state="detached")
+    except PlaywrightTimeoutError, PlaywrightError:
+        if not _activate_completed_clerk_sign_in(page):
+            raise
+
+        otp_input.wait_for(state="detached")
 
 
 def clerk_login_and_verify(page: Page, email: str) -> None:

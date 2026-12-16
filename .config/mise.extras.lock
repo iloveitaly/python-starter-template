@@ -76,50 +76,50 @@ url = "https://github.com/wagoodman/dive/releases/download/v0.13.1/dive_0.13.1_w
 url_api = "https://api.github.com/repos/wagoodman/dive/releases/assets/241842460"
 
 [[tools."github:terror/just-lsp"]]
-version = "0.12.0"
+version = "0.13.0"
 backend = "github:terror/just-lsp"
 specifiers = ["latest"]
 
 [tools."github:terror/just-lsp"."platforms.linux-arm64"]
-checksum = "sha256:e3b65e428c63aafcc66260dd8a3750200e8ede00102be5459e520f6476872fb7"
+checksum = "sha256:1976f92b8312bb57145aeb4d0393328149a69babd77531e7dfa45762bc7f085b"
 checksum_source = "mise-versions"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785654013"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815135001"
 
 [tools."github:terror/just-lsp"."platforms.linux-arm64-musl"]
-checksum = "sha256:b74b8e3484a71c97c59792035fccb1068ab9586ca15f32cc88b059cd0a9c511d"
+checksum = "sha256:25091cbf26952c4870eabe0c0f5acaf4eaaec4a4f6c3d10610fa1ef000159173"
 checksum_source = "mise-versions"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785653593"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815135979"
 
 [tools."github:terror/just-lsp"."platforms.linux-x64"]
-checksum = "sha256:b751b9c86f11cb37949e600ff5ec69b7e995b61499c5002259ed58b6ab6e386d"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785652837"
+checksum = "sha256:8b436389d471d19103b2cb8b1769e60f5ac419665f193a32a90852611cbf08a3"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815133738"
 
 [tools."github:terror/just-lsp"."platforms.linux-x64-musl"]
-checksum = "sha256:60695d8ba74da4b5cbcd5511c6a54f0304528713a271ec5b559a497ffcf12afc"
+checksum = "sha256:5d01651a97c930ea33c7bf34665d142c4c46209ad51e94057109cac1feaec7d7"
 checksum_source = "mise-versions"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785652220"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815134993"
 
 [tools."github:terror/just-lsp"."platforms.macos-arm64"]
-checksum = "sha256:fa8fc9d5906c1aedd86eb2b73f8621379f0d8992477174068447209d04772b64"
+checksum = "sha256:c678ab44087671fe6418a1b4d42a3cf3d96df5dd40d4013e199acc688baf2885"
 checksum_source = "mise-versions"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785654503"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815133511"
 
 [tools."github:terror/just-lsp"."platforms.macos-x64"]
-checksum = "sha256:7fcaf71e127d9859044a7c3f6c55c20ecd31bd8041099277232786f4ac367622"
+checksum = "sha256:f25c2a3d4af7a980c716a4a495dfa4df3d30d23f7aab0dbcc34b31250a3f0682"
 checksum_source = "mise-versions"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785656483"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815136470"
 
 [tools."github:terror/just-lsp"."platforms.windows-x64"]
-checksum = "sha256:e001c0d991893f7e4b3459971a592e72d34f5c501852ca0f96c6f10860be3277"
+checksum = "sha256:9cf07382fde78b78a8f0b5e66185fd106c544643c084f6cddffbca401661fcd7"
 checksum_source = "mise-versions"
-url = "https://github.com/terror/just-lsp/releases/download/0.12.0/just-lsp-0.12.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/785658221"
+url = "https://github.com/terror/just-lsp/releases/download/0.13.0/just-lsp-0.13.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/terror/just-lsp/releases/assets/815136689"
 
 [[tools.lefthook]]
 version = "2.2.4"

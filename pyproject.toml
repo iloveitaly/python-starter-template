@@ -128,8 +128,6 @@ dev = [
 # causes the application code to be duplicated
 [tool.uv]
 package = false
-# TODO remove once dbos stops importing opentelemetry._logs._internal (removed in opentelemetry-api 1.46.0)
-constraint-dependencies = ["opentelemetry-api<1.46"]
 
 # this eliminates the need for `editable_mode = "strict"` and other config that was previously required
 [build-system]
