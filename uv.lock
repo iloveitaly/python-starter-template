@@ -3378,7 +3378,7 @@ requires-dist = [
     { name = "starlette-context", specifier = ">=0.5.1" },
     { name = "stripe", specifier = ">=15.4.0" },
     { name = "structlog", specifier = ">=26.1.0" },
-    { name = "structlog-config", extras = ["fastapi"], git = "https://github.com/iloveitaly/structlog-config.git" },
+    { name = "structlog-config", extras = ["fastapi"], specifier = ">=0.16.0" },
     { name = "tenacity", specifier = ">=9.1.4" },
     { name = "textcase", specifier = ">=0.4.5" },
     { name = "typeid-python", extras = ["cli"], specifier = ">=0.3.10" },
@@ -4067,11 +4067,15 @@ wheels = [
 [[package]]
 name = "structlog-config"
 version = "0.16.0"
-source = { git = "https://github.com/iloveitaly/structlog-config.git#8ab85ad010048826fe78b519df49ec6b37e169b2" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "orjson" },
     { name = "pytest-plugin-utils" },
     { name = "structlog" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c4/c9/1bbf0c2620a3ca2a7f737bdbd29ed66da8867c9023fca2300f76d7bc65d2/structlog_config-0.16.0.tar.gz", hash = "sha256:9053aa67b2dbb9501e2565451c9de0cf5b7d43b2e51fea5469399fbacfe9d8e2", size = 37818, upload-time = "2026-12-12T14:14:08.379Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f0/a4/947c926e524ab27a8f746e620f1ba226fc58bb90f5e86883980c97af1a01/structlog_config-0.16.0-py3-none-any.whl", hash = "sha256:fd46bdfc305e35752e7df631dee5400f6d1f9402511822fc3acf15f18644b5d3", size = 44829, upload-time = "2026-12-12T14:14:07.48Z" },
 ]
 
 [package.optional-dependencies]
