@@ -822,6 +822,7 @@ Background jobs and cron schedules run on [DBOS](https://docs.dbos.dev/), backed
 
 * By default, the FastAPI web process embeds DBOS via `jobs_lifespan` in `app/configuration/jobs.py` and executes queued and scheduled jobs in-process.
 * To run jobs in a dedicated worker process instead, set `DISABLED_EMBEDDED_WORKER=true` on `web` and run `python worker.py`.
+* `worker.py` runs [`dbos-healthcheck`](https://github.com/iloveitaly/dbos-healthcheck) on `0.0.0.0:9000/healthcheck` by default (configurable via `WORKER_HEALTHCHECK_HOST` and `WORKER_HEALTHCHECK_PORT`), returning `200` when DBOS background threads and Postgres are healthy and `503` during startup or graceful shutdown drain.
 * Job modules live in `app/jobs/` and decorate `perform()` with `@job_workflow` from `app.configuration.jobs` (enforced by ast-grep rules).
 
 Previously this template used Celery (and before that RQ); the notes below are kept for historical context.

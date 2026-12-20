@@ -4,6 +4,6 @@
 
 # dokku and other systems like `web` instead of something more specific, like api
 web: python main.py
-# by default, DBOS executes jobs inside `web`. To run a dedicated worker instead, uncomment below and set DISABLED_EMBEDDED_WORKER=true on `web`
+# by default, DBOS executes jobs inside `web`. To run a dedicated worker instead, uncomment below, set DISABLED_EMBEDDED_WORKER=true on `web`, and add `worker` to `formation` in infra/dokku/app.json
 # worker: python worker.py
 console: bash -l

@@ -27,6 +27,19 @@
         "delay": 10,
         "timeout": 60
       }
+    ],
+    "worker": [
+      {
+        "type": "startup",
+        "name": "worker check",
+        "description": "Checking if the DBOS worker responds to the /healthcheck endpoint",
+        "path": "/healthcheck",
+        "port": 9000,
+        "attempts": 5,
+        "delay": 10,
+        "wait": 10,
+        "timeout": 60
+      }
     ]
   }
 }

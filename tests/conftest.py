@@ -206,19 +206,26 @@ def _reset_dbos_database() -> None:
 
 
 @pytest.fixture
-def dbos_runtime():
-    "Start an isolated DBOS runtime with queues and schedules for job tests"
+def dbos_reset():
+    "Ensure no in-process DBOS runtime is active and reset the DBOS system schema before and after a test"
 
     DBOS.destroy(workflow_completion_timeout_sec=0)
     _reset_dbos_database()
-    init_dbos()
-    DBOS.register_queue(DEFAULT_JOB_QUEUE_NAME, polling_interval_sec=0.05)
-    DBOS.apply_schedules(job_schedules())
     try:
         yield
     finally:
         DBOS.destroy(workflow_completion_timeout_sec=0)
         _reset_dbos_database()
+
+
+@pytest.fixture
+def dbos_runtime(dbos_reset):
+    "Start an isolated DBOS runtime with queues and schedules for job tests"
+
+    init_dbos()
+    DBOS.register_queue(DEFAULT_JOB_QUEUE_NAME, polling_interval_sec=0.05)
+    DBOS.apply_schedules(job_schedules())
+    yield
 
 
 @pytest.fixture
@@ -271,14 +278,17 @@ def datatabase_reset_transaction_for_standard_tests(request):
     are not mixed, I saw very odd DB related errors when this happened.
     """
 
-    if is_integration_test(request) or "dbos_runtime" in request.fixturenames:
+    uses_dbos = (
+        "dbos_runtime" in request.fixturenames or "dbos_reset" in request.fixturenames
+    )
+    if is_integration_test(request) or uses_dbos:
         # transaction rollback cannot be used with integration tests or DBOS background threads since they use
         # separate DB connections and cannot see uncommitted rows from the test transaction
         database_reset_truncate(pytest_config=request.config)
         try:
             yield
         finally:
-            if "dbos_runtime" in request.fixturenames:
+            if uses_dbos:
                 database_reset_truncate(pytest_config=request.config)
         return
 
