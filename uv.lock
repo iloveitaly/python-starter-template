@@ -829,6 +829,15 @@ wheels = [
 ]
 
 [[package]]
+name = "dbos-healthcheck"
+version = "0.1.0"
+source = { git = "https://github.com/iloveitaly/dbos-healthcheck.git?rev=master#528179308f09d551e584744167548c9f3b9e1fb9" }
+dependencies = [
+    { name = "dbos" },
+    { name = "sqlalchemy" },
+]
+
+[[package]]
 name = "debugpy"
 version = "1.8.22"
 source = { registry = "https://pypi.org/simple" }
@@ -3221,6 +3230,7 @@ dependencies = [
     { name = "clerk-backend-api" },
     { name = "css-inline" },
     { name = "dbos" },
+    { name = "dbos-healthcheck" },
     { name = "device-detector" },
     { name = "environs" },
     { name = "facebook-business" },
@@ -3340,6 +3350,7 @@ requires-dist = [
     { name = "clerk-backend-api", specifier = ">=6.0.1" },
     { name = "css-inline", specifier = ">=0.21.0" },
     { name = "dbos", specifier = ">=3.7.0" },
+    { name = "dbos-healthcheck", git = "https://github.com/iloveitaly/dbos-healthcheck.git?rev=master" },
     { name = "device-detector", specifier = ">=6.5.1" },
     { name = "environs", specifier = ">=15.1.0" },
     { name = "facebook-business", specifier = ">=26.0.0" },
