@@ -304,6 +304,9 @@ tooling_upgrade: _dev_only && _mise_web_version_sync _js_sync-engine-versions _m
 	mise_version=$(mise --version | awk '{print $1}') && \
 		sd '^min_version = ".*"$' "min_version = \"$mise_version\"" .config/mise.dev.toml
 
+	# upgrade keeps the backend recorded in mise.lock; switch first so upgrades use the registry's current backend
+	mise backends switch --yes
+
 	# zsh extended global allows us to write very fancy globs; the one below omits the `.local` overrides
 	mise upgrade --yes --no-global
 	# TODO I think we should be able to remove this in the future, but right now it seems like a separate lock command is required
