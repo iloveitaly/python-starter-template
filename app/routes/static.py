@@ -41,7 +41,7 @@ from app.utils.patching import hash_function_code
 # https://github.com/encode/starlette/commit/bc3b4002e241353d96e1ad18d8c6b5fc4f8463df
 assert (
     hash_function_code(StaticFiles.lookup_path)
-    == "3d07bc7f0fe742eb7a2b9c85517c3607dc3161cba865dbeec8b23f05b22dcbfb"
+    == "29a7e5ee3f4087225b05844abae0325934385da07185d10d9c86d960c41afbe9"
 )
 
 HTML_NOCACHE_HEADERS = {
