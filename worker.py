@@ -10,7 +10,7 @@ import threading
 from types import FrameType
 
 from dbos import DBOS
-from dbos_healthcheck import DEFAULT_HOST, DEFAULT_PORT, start_healthcheck_server
+from dbos_healthcheck import start_healthcheck_server
 
 from app import log
 from app.configuration.jobs import (
@@ -28,9 +28,6 @@ SHUTDOWN_SIGNALS = (signal.SIGTERM, signal.SIGINT)
 # injects DYNO=<process_type>.<index> (e.g. "worker.1", "worker.2") into every deployed container;
 # reusing that slot ID across restarts lets DBOS recover workflows interrupted when the container stopped
 WORKER_EXECUTOR_ID = loose_env.str("DYNO") or DEFAULT_WORKER_EXECUTOR_ID
-
-WORKER_HEALTHCHECK_HOST = loose_env.str("WORKER_HEALTHCHECK_HOST", DEFAULT_HOST)
-WORKER_HEALTHCHECK_PORT = loose_env.int("WORKER_HEALTHCHECK_PORT", DEFAULT_PORT)
 
 
 def run_worker() -> None:
@@ -55,17 +52,12 @@ def run_worker() -> None:
     with start_healthcheck_server(
         stop_event=stop_event,
         ready_event=ready_event,
-        host=WORKER_HEALTHCHECK_HOST,
-        port=WORKER_HEALTHCHECK_PORT,
     ):
         init_dbos(executor_id=WORKER_EXECUTOR_ID)
         DBOS.register_queue(DEFAULT_JOB_QUEUE_NAME)
         DBOS.apply_schedules(job_schedules())
         ready_event.set()
-        log.info(
-            "dbos worker ready",
-            executor_id=WORKER_EXECUTOR_ID
-        )
+        log.info("dbos worker ready", executor_id=WORKER_EXECUTOR_ID)
 
         try:
             stop_event.wait()

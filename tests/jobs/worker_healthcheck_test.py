@@ -1,6 +1,5 @@
 import os
 import signal
-import socket
 import subprocess
 import sys
 import threading
@@ -11,7 +10,7 @@ from pathlib import Path
 import httpx2
 import pytest
 from dbos import DBOS, DBOSClient
-from dbos_healthcheck import DEFAULT_PATH, start_healthcheck_server
+from dbos_healthcheck import DEFAULT_PATH, DEFAULT_PORT, start_healthcheck_server
 
 from app import root
 from app.configuration.database import database_url
@@ -30,12 +29,6 @@ HEALTHCHECK_POLL_INTERVAL_SEC = 0.05
 WORKER_STARTUP_TIMEOUT_SEC = 20.0
 WORKER_SHUTDOWN_TIMEOUT_SEC = 15.0
 WORKER_KILL_TIMEOUT_SEC = 5.0
-
-
-def _get_free_port() -> int:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        sock.bind((LOCALHOST, 0))
-        return int(sock.getsockname()[1])
 
 
 def _healthcheck_url(port: int, path: str = DEFAULT_PATH) -> str:
@@ -157,14 +150,11 @@ def test_standalone_worker_subprocess_serves_healthcheck_and_runs_jobs(
     dbos_reset,
     tmp_path: Path,
 ):
-    port = _get_free_port()
     log_path = tmp_path / "worker.log"
 
     worker_env = dict(os.environ)
     worker_env["PYTHON_ENV"] = "test"
     worker_env["PYTHONPATH"] = str(root)
-    worker_env["WORKER_HEALTHCHECK_HOST"] = LOCALHOST
-    worker_env["WORKER_HEALTHCHECK_PORT"] = str(port)
 
     with log_path.open("w") as log_handle:
         proc = subprocess.Popen(
@@ -177,7 +167,7 @@ def test_standalone_worker_subprocess_serves_healthcheck_and_runs_jobs(
         )
 
         try:
-            response = _wait_for_healthcheck_ready(port, proc, log_path)
+            response = _wait_for_healthcheck_ready(DEFAULT_PORT, proc, log_path)
             assert response.json() == {"status": "ok"}
 
             client = DBOSClient(
