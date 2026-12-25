@@ -1,4 +1,4 @@
-min_version = "2026.12.12"
+min_version = "2026.12.16"
 
 # packages that are *not* required in production, but are required for development and ci should be included here
 
@@ -29,7 +29,9 @@ trivy = "latest"
 dekit = "latest"
 "fd" = "latest"
 "yq" = "latest"
-"watchexec" = "latest"
+# v2.9.0 has no release assets and v2.9.1 is still inside minimum_release_age
+# TODO restore watchexec = "latest" once 2.9.1 clears minimum_release_age
+"watchexec" = "2.8.0"
 "github:chmln/sd" = "latest"
 "ast-grep" = "latest"
 "github:dmtrKovalenko/odiff" = "latest"

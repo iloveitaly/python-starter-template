@@ -278,50 +278,50 @@ url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719974267"
 provenance = "github-attestations"
 
 [[tools.gh]]
-version = "2.106.1"
+version = "2.107.0"
 backend = "aqua:cli/cli"
 specifiers = ["latest"]
 
 [tools.gh."platforms.linux-arm64"]
-checksum = "sha256:b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690890"
+checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-arm64-musl"]
-checksum = "sha256:b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690890"
+checksum = "sha256:2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566910"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.linux-x64-musl"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-arm64"]
-checksum = "sha256:629e8b6ea3d0e915091e65ef6477515c839885eba7c188383dc8773702c746d1"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_arm64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690947"
+checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
 provenance = "github-attestations"
 
 [tools.gh."platforms.macos-x64"]
-checksum = "sha256:58e9120d5a62718d5e9f467478e58177fe27a5764c421181742bcd10d961a5ba"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690939"
+checksum = "sha256:fdaeb8bc75e2af94ef5beb57723c9d7521e546070479dffa370f98de95f006be"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567002"
 provenance = "github-attestations"
 
 [tools.gh."platforms.windows-x64"]
-checksum = "sha256:13a7ffb0aee8d0a172a6749916dd6d7b6b5013d4c3b08ef0533c6be769f61425"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_windows_amd64.zip"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
+checksum = "sha256:c3614688f33174151507c695fecdcf6cb66455106a6c6bcd765d6b1ef71c2135"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567091"
 provenance = "github-attestations"
 
 [[tools."github:chmln/sd"]]
@@ -365,44 +365,51 @@ url = "https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-x86_64-pc-
 url_api = "https://api.github.com/repos/chmln/sd/releases/assets/362325573"
 
 [[tools."github:dmtrKovalenko/odiff"]]
-version = "4.5.0"
+version = "4.5.1"
 backend = "github:dmtrKovalenko/odiff"
 specifiers = ["latest"]
 
 [tools."github:dmtrKovalenko/odiff"."platforms.linux-arm64"]
-checksum = "sha256:245ad45851da200cfdd361374618fca22781919faaca255aed1c93b883beb476"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-linux-arm64"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675255"
+checksum = "sha256:f1f8afb3a4efa8fa7f10d3425fdc6635a4146d8b81858eae5000b20d3dde5a44"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-linux-arm64"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231333"
 
 [tools."github:dmtrKovalenko/odiff"."platforms.linux-arm64-musl"]
-checksum = "sha256:245ad45851da200cfdd361374618fca22781919faaca255aed1c93b883beb476"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-linux-arm64"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675255"
+checksum = "sha256:f1f8afb3a4efa8fa7f10d3425fdc6635a4146d8b81858eae5000b20d3dde5a44"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-linux-arm64"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231333"
 
 [tools."github:dmtrKovalenko/odiff"."platforms.linux-x64"]
-checksum = "sha256:2eb5a7f44df925d93b451898de8bf213f0aac270a9781187746097ed7cd45324"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-linux-x64"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675259"
+checksum = "sha256:b0d75734ed86aacdc69f36940abe89a93a23fb750ac4fabbf9cc96a7a4febf78"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-linux-x64"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231325"
 
 [tools."github:dmtrKovalenko/odiff"."platforms.linux-x64-musl"]
-checksum = "sha256:2eb5a7f44df925d93b451898de8bf213f0aac270a9781187746097ed7cd45324"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-linux-x64"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675259"
+checksum = "sha256:b0d75734ed86aacdc69f36940abe89a93a23fb750ac4fabbf9cc96a7a4febf78"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-linux-x64"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231325"
 
 [tools."github:dmtrKovalenko/odiff"."platforms.macos-arm64"]
-checksum = "sha256:3c681171c158f95e7e62d636ddd00c33e8f971c23c85239c6192b72d76ad665b"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-macos-arm64"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675254"
+checksum = "sha256:75b1869716ff51ba93736b252184a2837eac11e3a509f607f14aec353b03baab"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-macos-arm64"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231336"
 
 [tools."github:dmtrKovalenko/odiff"."platforms.macos-x64"]
-checksum = "sha256:73e565e2a777b653fa0ceb90c138dec1c396c990913fdc1221fe8b01fa70c171"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-macos-x64"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675258"
+checksum = "sha256:6ed4b65e1c340382f04b613bcc7c2c52dc7fcfb3c3fe57fee32a648608b7b4e3"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-macos-x64"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231331"
 
 [tools."github:dmtrKovalenko/odiff"."platforms.windows-x64"]
-checksum = "sha256:d2d38dfbdeff70c6d6a2f48ea41c9fe702f866c1f836c6896a677bf97652e4f1"
-url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.0/odiff-windows-x64.exe"
-url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/486675251"
+checksum = "sha256:f7ed9936ebe23f7b5571f927065f4e98d12bd8a1dfa7d12d6ca36f391d3b2aef"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/odiff/releases/download/v4.5.1/odiff-windows-x64.exe"
+url_api = "https://api.github.com/repos/dmtrKovalenko/odiff/releases/assets/851231329"
 
 [[tools."github:gitleaks/gitleaks"]]
 version = "8.30.1"
@@ -481,50 +488,50 @@ url = "https://github.com/peterldowns/localias/releases/download/v3.0.0%2Bcommit
 url_api = "https://api.github.com/repos/peterldowns/localias/releases/assets/313804897"
 
 [[tools."github:railwayapp/railpack"]]
-version = "0.45.0"
+version = "0.46.1"
 backend = "github:railwayapp/railpack"
 specifiers = ["latest"]
 
 [tools."github:railwayapp/railpack"."platforms.linux-arm64"]
-checksum = "sha256:83648f113ad80d698c2074adbd3bc1766e5482f1a0ce95bb9b0ea5a54d56aa4d"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-arm64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345808"
+checksum = "sha256:caec7d54b001862d87df480fe6b1d27991bc91910c16dfbc4cb4e65179d355ba"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-arm64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522338"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/railpack"."platforms.linux-arm64-musl"]
-checksum = "sha256:83648f113ad80d698c2074adbd3bc1766e5482f1a0ce95bb9b0ea5a54d56aa4d"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-arm64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345808"
+checksum = "sha256:caec7d54b001862d87df480fe6b1d27991bc91910c16dfbc4cb4e65179d355ba"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-arm64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522338"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/railpack"."platforms.linux-x64"]
-checksum = "sha256:532518acd96b20b2589c91f64e55864a2db1920731b92baa78db3f23e5055fa2"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345815"
+checksum = "sha256:3430e5a918f53b8a55aa3a9ee7f8265c1438947ecc587bc7491397cf1d372a60"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522436"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/railpack"."platforms.linux-x64-musl"]
-checksum = "sha256:532518acd96b20b2589c91f64e55864a2db1920731b92baa78db3f23e5055fa2"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345815"
+checksum = "sha256:3430e5a918f53b8a55aa3a9ee7f8265c1438947ecc587bc7491397cf1d372a60"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522436"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/railpack"."platforms.macos-arm64"]
-checksum = "sha256:1a3b2a76efe5b9f708ecc68dc18a97eb905aa3bf4a391ef9d13c70fb66df871d"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-arm64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345751"
+checksum = "sha256:a2c816e5512aa2ba75e131ab7c70d4ab9b0380cfa18f8767429e832799b11bd6"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-arm64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522468"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/railpack"."platforms.macos-x64"]
-checksum = "sha256:e0e0c50eb7efe00785d9c9ff8a1c47f02325d3f0fa802bfc7f3cb51f49499476"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345788"
+checksum = "sha256:4ed6b8bc7001ade1f0515fb73b2bcea66746c504f35f16963c9997b99db9491e"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522477"
 provenance = "github-attestations"
 
 [tools."github:railwayapp/railpack"."platforms.windows-x64"]
-checksum = "sha256:195f0120a7dd9adf4e36ab1339718823f027c862d415688b486f836bb28406e7"
-url = "https://github.com/railwayapp/railpack/releases/download/v0.45.0/railpack-v0.45.0-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/823345750"
+checksum = "sha256:7b22d950907a9c014170b583c4b32258153d769941b4e2c6e5344fa81a26e239"
+url = "https://github.com/railwayapp/railpack/releases/download/v0.46.1/railpack-v0.46.1-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/railwayapp/railpack/releases/assets/857522336"
 provenance = "github-attestations"
 
 [[tools.jq]]
@@ -628,97 +635,97 @@ specifiers = ["latest"]
 uv = { path = "mise/locks/mise.dev/pypi-docker-hosts/0.3.0", digest = "sha256:b399dd8c20a4570a48a07cadd63f8ba5105f9e6ff8ca4aad24b4f8ac956cc001" }
 
 [[tools.sentry-cli]]
-version = "3.8.3"
+version = "3.8.4"
 backend = "aqua:getsentry/sentry-cli"
 specifiers = ["latest"]
 
 [tools.sentry-cli."platforms.linux-arm64"]
-checksum = "sha256:6ee731f3234e7c0fc2b427201cb98ef3042159752adb8c7de3c669e4eef2076f"
+checksum = "sha256:9a0f5ac9a5366e7d96ba96c5bcc9af77d5680f54ebda6cf97cf130947de4e10b"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Linux-aarch64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703577"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Linux-aarch64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534866"
 
 [tools.sentry-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:6ee731f3234e7c0fc2b427201cb98ef3042159752adb8c7de3c669e4eef2076f"
+checksum = "sha256:9a0f5ac9a5366e7d96ba96c5bcc9af77d5680f54ebda6cf97cf130947de4e10b"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Linux-aarch64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703577"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Linux-aarch64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534866"
 
 [tools.sentry-cli."platforms.linux-x64"]
-checksum = "sha256:121b4e2464352b77a4c6883b0763a04f829c2ac721d10636b005b1f00aeedf4a"
+checksum = "sha256:a5adb21837465fad4ac0b12648d2f8b82456cd55f2a80c293f6a342ee8b51374"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Linux-x86_64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703589"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Linux-x86_64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534875"
 
 [tools.sentry-cli."platforms.linux-x64-musl"]
-checksum = "sha256:121b4e2464352b77a4c6883b0763a04f829c2ac721d10636b005b1f00aeedf4a"
+checksum = "sha256:a5adb21837465fad4ac0b12648d2f8b82456cd55f2a80c293f6a342ee8b51374"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Linux-x86_64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703589"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Linux-x86_64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534875"
 
 [tools.sentry-cli."platforms.macos-arm64"]
-checksum = "sha256:fa84d80d8b5cd7f03ded6a144224ff62da39b1149e5c65fe594adabb6a7eaeef"
+checksum = "sha256:fb14923cff95ee5192459e56169b1278bcea575817702b549d3f9c34c25e09f4"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Darwin-arm64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703585"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Darwin-arm64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534867"
 
 [tools.sentry-cli."platforms.macos-x64"]
-checksum = "sha256:46b89becaacf4f23975d77c752b4d34820a6e902a072fcffb8093cd192dd61ba"
+checksum = "sha256:11689b71943f38ea669d53b539a6ce863eff21605e52243deca164893c04ed75"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Darwin-x86_64"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703579"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Darwin-x86_64"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534870"
 
 [tools.sentry-cli."platforms.windows-x64"]
-checksum = "sha256:c41011eac2e57abedd5975357496a982e8a401f15c2fdd73894863e6c1b75842"
+checksum = "sha256:62b1b0a551cdc2d44f02f51c29811e6e00e38978b862a6e050cf3a025fddee73"
 checksum_source = "mise-versions"
-url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.3/sentry-cli-Windows-x86_64.exe"
-url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/835703596"
+url = "https://github.com/getsentry/sentry-cli/releases/download/3.8.4/sentry-cli-Windows-x86_64.exe"
+url_api = "https://api.github.com/repos/getsentry/sentry-cli/releases/assets/847534872"
 
 [[tools.tombi]]
-version = "1.11.4"
+version = "1.12.0"
 backend = "aqua:tombi-toml/tombi"
 specifiers = ["latest"]
 
 [tools.tombi."platforms.linux-arm64"]
-checksum = "sha256:b87d2a5b98e3c489e290da7565173b9578f0bfdd0993b8dbba50396a92efabe8"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137081"
+checksum = "sha256:cddbe3a4cf0ca32e1ad92041d5db28f27feb4403c784aca53e25bae5245179b3"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060812"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-arm64-musl"]
-checksum = "sha256:b87d2a5b98e3c489e290da7565173b9578f0bfdd0993b8dbba50396a92efabe8"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137081"
+checksum = "sha256:cddbe3a4cf0ca32e1ad92041d5db28f27feb4403c784aca53e25bae5245179b3"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060812"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64"]
-checksum = "sha256:6f9146498d2c3f8a1db9a4ea5b3b3e32ab1000c53d9392b6141aafc0c22d0b6b"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137165"
+checksum = "sha256:54dc0e8041b5e0cf4e8ad51687789a88c251cc478f299899bf0d2a2a7dc9b474"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856061035"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64-musl"]
-checksum = "sha256:6f9146498d2c3f8a1db9a4ea5b3b3e32ab1000c53d9392b6141aafc0c22d0b6b"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137165"
+checksum = "sha256:54dc0e8041b5e0cf4e8ad51687789a88c251cc478f299899bf0d2a2a7dc9b474"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856061035"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-arm64"]
-checksum = "sha256:b80f3efcb6ea9bab05b26855d1c4c2173bddbcf77da89494c0c04c62facaa92c"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137083"
+checksum = "sha256:84b81a11b2ad176496d8e244aab65cc92643ca873d500d8e6a83052250e0c15a"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060807"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-x64"]
-checksum = "sha256:50fa598299dc4f4fbd4cdbbfd6bde11c57fbf6853a65511099ad8c886ec2d01f"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137085"
+checksum = "sha256:52c17958abb5a445fd9d06544d4c0c617e927c753cd010b7feb55609003d6a17"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060797"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.windows-x64"]
-checksum = "sha256:0a009e3c4ffbe34d02565c56f304a47d5b5a4caed83934c2c3d5d8f5279c1999"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137152"
+checksum = "sha256:9e58fccae8a9af1d293ab905cc12cfa3a019c6ba6cdd70af8ac8ec6ccc3ea2a3"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/856060975"
 provenance = "github-attestations"
 
 [[tools.trivy]]
@@ -771,7 +778,7 @@ provenance = "cosign"
 [[tools.watchexec]]
 version = "2.8.0"
 backend = "aqua:watchexec/watchexec"
-specifiers = ["latest"]
+specifiers = ["2.8.0"]
 
 [tools.watchexec."platforms.linux-arm64"]
 checksum = "sha256:aaa5eb7e62e9ce99cad7f14260265aaa9df8884e195c0661ab011825a6d61634"
