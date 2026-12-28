@@ -97,8 +97,9 @@ class StrictEnv(Env):
     Environs that automatically enforces stripped + non-empty strings by default.
     """
 
-    str = _make_strict_str()
-    base_url = _make_base_url()
+    # environs 15.3.1 types Env.str as FieldMethod[str]; these wrappers are not FieldMethod instances
+    str: typing.Any = _make_strict_str()
+    base_url: typing.Any = _make_base_url()
 
 
 def _make_loose_method(method_name: str) -> typing.Any:
@@ -121,9 +122,10 @@ class LooseEnv(Env):
     Use `loose_env` for optional variables. Use `env` (StrictEnv) for required ones.
     """
 
-    str = _make_loose_method("str")
-    bool = _make_loose_method("bool")
-    int = _make_loose_method("int")
+    # missing optional values return None, which FieldMethod[T] does not model for no-default calls
+    str: typing.Any = _make_loose_method("str")
+    bool: typing.Any = _make_loose_method("bool")
+    int: typing.Any = _make_loose_method("int")
 
 
 env = StrictEnv()
